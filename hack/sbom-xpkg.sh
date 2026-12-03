@@ -27,6 +27,10 @@ attest() {
 manifest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}')
 index=$(jq -r .digest <<< "$manifest")
 list=$(jq -r '.manifests[] | select(.platform.os == "linux") | .digest' <<< "$manifest")
+if [ -z "$list" ]; then
+  echo "$ref: no linux platform manifests" >&2
+  exit 1
+fi
 mapfile -t platforms <<< "$list"
 
 for d in "${platforms[@]}"; do

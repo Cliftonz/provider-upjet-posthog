@@ -83,6 +83,15 @@ stub_cosign_missing() {
   ! grep -q '^cosign attest ' "$CALLS"
 }
 
+@test "refuses an index with no linux platforms" {
+  stub docker "echo '{\"digest\":\"sha256:iii\",\"manifests\":[{\"digest\":\"sha256:uuu\",\"platform\":{\"architecture\":\"unknown\",\"os\":\"unknown\"}}]}'"
+  stub cosign
+  run "$ROOT/hack/sbom-xpkg.sh" "$repo:v1.0.1"
+  [ "$status" -eq 1 ]
+  [ "$output" = "$repo:v1.0.1: no linux platform manifests" ]
+  ! grep -q '^cosign \|^syft ' "$CALLS"
+}
+
 @test "merges a platform SBOM that has no files" {
   stub syft "$syft_body"'
 f=${4#spdx-json=}
