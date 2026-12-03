@@ -7,7 +7,7 @@
 #   SIM_VERSION  upstream version to track; default the version tracking would pick next after SIM_LATEST
 #   SIM_LATEST   our pretended latest release; default our highest stable release tag
 #   when SIM_VERSION is unset and nothing is pending, tracks the newest upstream release
-#   with its upstream predecessor as our latest release
+#   with SIM_LATEST, or else its upstream predecessor, as our latest release
 #   SIM_E2E=1    also runs e2e on a fresh harness in cluster posthog-sim
 set -euo pipefail
 
@@ -60,7 +60,7 @@ ours_json "$latest"
 version=${SIM_VERSION:-$("$work/tracking" pending hack/upstream-acks.yaml "$work/upstream.json" "$work/ours.json")}
 if [ -z "$version" ]; then
   version=${stable[-1]}
-  latest=${stable[-2]}
+  latest=${SIM_LATEST:-${stable[-2]}}
   ours_json "$latest"
 fi
 step "tracking v$version with v$latest as our latest release"
