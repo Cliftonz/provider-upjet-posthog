@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 load helpers
+bats_require_minimum_version 1.5.0
 
 setup() {
   setup_stubs
@@ -30,6 +31,23 @@ setup() {
   run "$ROOT/hack/provenance-xpkg.sh" registry.example/org/repo:v1.0.1
   [ "$status" -eq 0 ]
   [ "$(grep -c '^cosign verify-attestation ' "$CALLS")" -eq 3 ]
+  ! grep -q '^cosign attest ' "$CALLS"
+}
+
+@test "fails without attesting when the platform manifests cannot be read" {
+  stub docker "echo '{\"digest\":\"sha256:index\",\"manifests\":null}'"
+  stub cosign "[ \"\$1\" = attest ]"
+  run "$ROOT/hack/provenance-xpkg.sh" registry.example/org/repo:v1.0.1
+  [ "$status" -ne 0 ]
+  ! grep -q '^cosign attest ' "$CALLS"
+}
+
+@test "refuses an index without linux platform manifests" {
+  stub docker "echo '{\"digest\":\"sha256:index\",\"manifests\":[{\"digest\":\"sha256:att\",\"platform\":{\"os\":\"unknown\",\"architecture\":\"unknown\"}}]}'"
+  stub cosign "[ \"\$1\" = attest ]"
+  run --separate-stderr "$ROOT/hack/provenance-xpkg.sh" registry.example/org/repo:v1.0.1
+  [ "$status" -eq 1 ]
+  [ "$stderr" = "registry.example/org/repo:v1.0.1: no linux platform manifests" ]
   ! grep -q '^cosign attest ' "$CALLS"
 }
 

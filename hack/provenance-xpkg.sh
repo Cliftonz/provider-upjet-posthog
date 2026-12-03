@@ -43,11 +43,15 @@ jq -n \
   }' > "$predicate"
 
 manifest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}')
-for digest in $(jq -r '.digest, (.manifests[] | select(.platform.os == "linux") | .digest)' <<< "$manifest"); do
-  if cosign verify-attestation --type slsaprovenance1 \
+platforms=$(jq -r '.manifests[] | select(.platform.os == "linux") | .digest' <<< "$manifest")
+if [ -z "$platforms" ]; then
+  echo "$ref: no linux platform manifests" >&2
+  exit 1
+fi
+index=$(jq -r .digest <<< "$manifest")
+for digest in $index $platforms; do
+  cosign verify-attestation --type slsaprovenance1 \
     --certificate-identity-regexp '^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@' \
-    --certificate-oidc-issuer https://token.actions.githubusercontent.com "$repo@$digest" > /dev/null; then
-    continue
-  fi
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com "$repo@$digest" > /dev/null && continue
   cosign attest --yes --type slsaprovenance1 --predicate "$predicate" "$repo@$digest"
 done
