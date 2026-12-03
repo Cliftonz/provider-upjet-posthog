@@ -26,7 +26,8 @@ attest() {
 
 manifest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}')
 index=$(jq -r .digest <<< "$manifest")
-mapfile -t platforms < <(jq -r '.manifests[] | select(.platform.os == "linux") | .digest' <<< "$manifest")
+list=$(jq -r '.manifests[] | select(.platform.os == "linux") | .digest' <<< "$manifest")
+mapfile -t platforms <<< "$list"
 
 for d in "${platforms[@]}"; do
   attested "$repo@$d" && continue

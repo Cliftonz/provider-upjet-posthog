@@ -75,6 +75,14 @@ stub_cosign_missing() {
   ! grep -q 'sha256:eee\|sha256:uuu' "$CALLS"
 }
 
+@test "fails without attesting when the platform list cannot be read" {
+  stub docker "echo '{\"digest\":\"sha256:iii\",\"manifests\":null}'"
+  stub_cosign_missing ".*"
+  run "$ROOT/hack/sbom-xpkg.sh" "$repo:v1.0.1"
+  [ "$status" -ne 0 ]
+  ! grep -q '^cosign attest ' "$CALLS"
+}
+
 @test "merges a platform SBOM that has no files" {
   stub syft "$syft_body"'
 f=${4#spdx-json=}
