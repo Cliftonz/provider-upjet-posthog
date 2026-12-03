@@ -7,13 +7,22 @@
 set -euo pipefail
 
 ref=$1
+repo=${ref%:*}
 issuer=https://token.actions.githubusercontent.com
 identity='^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@'
-digest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}' | jq -r .digest)
-pinned=${ref%:*}@${digest}
 
-if cosign verify --certificate-identity-regexp "$identity" --certificate-oidc-issuer "$issuer" "$pinned"; then
-  echo "$pinned signed"
-  exit 0
+manifest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}')
+index=$(jq -r .digest <<< "$manifest")
+platforms=$(jq -r '.manifests[] | select(.platform.os == "linux") | .digest' <<< "$manifest")
+if [ -z "$platforms" ]; then
+  echo "$ref: no linux platform manifests" >&2
+  exit 1
 fi
-cosign sign --yes --recursive "$pinned"
+
+for digest in $index $platforms; do
+  if ! cosign verify --certificate-identity-regexp "$identity" --certificate-oidc-issuer "$issuer" "$repo@$digest"; then
+    cosign sign --yes --recursive "$repo@$index"
+    exit 0
+  fi
+done
+echo "$repo@$index signed"
