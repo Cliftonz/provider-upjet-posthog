@@ -215,7 +215,7 @@ Manual steps by the human:
 4. Request review in `#upbound` on Crossplane Slack with the repo URL, account, and repository name (unverified against Upbound docs).
 5. After approval, `up repository update provider-upjet-posthog --publish` (up v0.39.0 or later).
 
-Until the App secrets exist, a `gate` job makes upstream tracking skip with a `::notice::`, tag and publish use `GITHUB_TOKEN` and open no failure issues, and the CI and e2e report jobs skip opening failure issues with a notice. Until the Upbound secrets exist, publish pushes to GHCR and releases without the Upbound push. Signing and attestations need no setup: cosign signs keyless with the job's GitHub OIDC token (`id-token: write`).
+Until the App secrets exist, a `gate` job makes upstream tracking skip with a `::notice::`, tag and publish use `GITHUB_TOKEN` and open no failure issues, and the CI and e2e report jobs skip opening failure issues with a notice. Until the Upbound secrets exist, publish pushes to GHCR and releases without the Upbound push. Signing and attestations need no setup: cosign signs keyless with the job's GitHub OIDC token (`id-token: write`, which `tag.yaml` also grants to the publish workflow it calls).
 
 `package/crossplane.yaml`:
 
