@@ -5,7 +5,7 @@
 
 load helpers
 
-identity="--certificate-identity-regexp ^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@ --certificate-oidc-issuer https://token.actions.githubusercontent.com"
+identity='--certificate-identity-regexp ^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@ --certificate-oidc-issuer https://token.actions.githubusercontent.com'
 
 setup() {
   setup_stubs

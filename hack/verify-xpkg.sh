@@ -9,7 +9,7 @@ set -euo pipefail
 ref=$1
 repo=${ref%:*}
 identity=(
-  --certificate-identity-regexp '^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@'
+  --certificate-identity-regexp '^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@'
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 )
 
