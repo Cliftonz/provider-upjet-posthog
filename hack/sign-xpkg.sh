@@ -14,6 +14,10 @@ identity='^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflow
 manifest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}')
 index=$(jq -r .digest <<< "$manifest")
 platforms=$(jq -r '.manifests[] | select(.platform.os == "linux") | .digest' <<< "$manifest")
+if [ -z "$platforms" ]; then
+  echo "$ref: no linux platform manifests" >&2
+  exit 1
+fi
 
 for digest in $index $platforms; do
   if ! cosign verify --certificate-identity-regexp "$identity" --certificate-oidc-issuer "$issuer" "$repo@$digest"; then

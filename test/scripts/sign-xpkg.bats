@@ -31,6 +31,16 @@ setup() {
   grep -qxF "cosign sign --yes --recursive registry.example/org/repo@sha256:index" "$CALLS"
 }
 
+@test "fails without verifying or signing when the index has no linux platforms" {
+  bats_require_minimum_version 1.5.0
+  stub docker "echo '{\"digest\":\"sha256:index\",\"manifests\":[{\"digest\":\"sha256:attest\",\"platform\":{\"os\":\"unknown\",\"architecture\":\"unknown\"}}]}'"
+  stub cosign
+  run --separate-stderr "$ROOT/hack/sign-xpkg.sh" registry.example/org/repo:v1.0.1
+  [ "$status" -eq 1 ]
+  [ "$stderr" = "registry.example/org/repo:v1.0.1: no linux platform manifests" ]
+  ! grep -q '^cosign ' "$CALLS"
+}
+
 @test "signs the index digest recursively when only a platform signature is missing" {
   stub cosign '[[ "$1 ${*: -1}" != "verify registry.example/org/repo@sha256:arm64" ]]'
   run "$ROOT/hack/sign-xpkg.sh" registry.example/org/repo:v1.0.1
