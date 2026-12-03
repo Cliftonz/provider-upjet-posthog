@@ -9,7 +9,7 @@ set -euo pipefail
 ref=$1
 repo=${ref%:*}
 issuer=https://token.actions.githubusercontent.com
-identity='^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@'
+identity='^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@'
 tmp=$(mktemp -d)
 
 attested() {
@@ -44,8 +44,8 @@ jq -s --arg name "$ref" --arg ns "https://$ref@$index" '
   .[0] + {
     name: $name,
     documentNamespace: $ns,
-    packages: [.[].packages[]] | unique,
-    files: [.[].files[]] | unique,
-    relationships: [.[].relationships[]] | unique
+    packages: [.[].packages // [] | .[]] | unique,
+    files: [.[].files // [] | .[]] | unique,
+    relationships: [.[].relationships // [] | .[]] | unique
   }' "${sboms[@]}" > "$tmp/index.json"
 attest "$tmp/index.json" "$repo@$index"
