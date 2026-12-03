@@ -21,8 +21,9 @@ setup() {
   ]
 }
 EOF"
-  stub syft 'd=${2##*:}
+  syft_body='d=${2##*:}
 printf '"'"'{"spdxVersion":"SPDX-2.3","SPDXID":"SPDXRef-DOCUMENT","name":"%s","documentNamespace":"https://example/%s","creationInfo":{"created":"2026-01-01T00:00:00Z","creators":["Tool: syft"]},"packages":[{"SPDXID":"SPDXRef-%s","name":"pkg-%s"}],"files":[{"SPDXID":"SPDXRef-File-%s","fileName":"/%s"}],"relationships":[{"spdxElementId":"SPDXRef-DOCUMENT","relationshipType":"DESCRIBES","relatedSpdxElement":"SPDXRef-%s"}]}'"'"' "$d" "$d" "$d" "$d" "$d" "$d" "$d" > "${4#spdx-json=}"'
+  stub syft "$syft_body"
 }
 
 stub_cosign_missing() {
@@ -72,4 +73,15 @@ stub_cosign_missing() {
   run "$ROOT/hack/sbom-xpkg.sh" "$repo:v1.0.1"
   [ "$status" -eq 0 ]
   ! grep -q 'sha256:eee\|sha256:uuu' "$CALLS"
+}
+
+@test "merges a platform SBOM that has no files" {
+  stub syft "$syft_body"'
+f=${4#spdx-json=}
+[ "$d" != bbb ] || { jq "del(.files)" "$f" > "$f.tmp" && mv "$f.tmp" "$f"; }'
+  stub_cosign_missing ".*"
+  run "$ROOT/hack/sbom-xpkg.sh" "$repo:v1.0.1"
+  [ "$status" -eq 0 ]
+  [ "$(jq -c '[.files[].fileName]' "$BATS_TEST_TMPDIR/predicate-iii")" = '["/aaa"]' ]
+  [ "$(jq -c '[.packages[].name]' "$BATS_TEST_TMPDIR/predicate-iii")" = '["pkg-aaa","pkg-bbb"]' ]
 }

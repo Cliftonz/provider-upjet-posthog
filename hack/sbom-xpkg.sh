@@ -44,8 +44,8 @@ jq -s --arg name "$ref" --arg ns "https://$ref@$index" '
   .[0] + {
     name: $name,
     documentNamespace: $ns,
-    packages: [.[].packages[]] | unique,
-    files: [.[].files[]] | unique,
-    relationships: [.[].relationships[]] | unique
+    packages: [.[].packages // [] | .[]] | unique,
+    files: [.[].files // [] | .[]] | unique,
+    relationships: [.[].relationships // [] | .[]] | unique
   }' "${sboms[@]}" > "$tmp/index.json"
 attest "$tmp/index.json" "$repo@$index"
