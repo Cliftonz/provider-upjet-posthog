@@ -75,6 +75,44 @@ stub_cosign_missing() {
   ! grep -q 'sha256:eee\|sha256:uuu' "$CALLS"
 }
 
+@test "fails without attesting when the platform list cannot be read" {
+  stub docker "echo '{\"digest\":\"sha256:iii\",\"manifests\":null}'"
+  stub_cosign_missing ".*"
+  run "$ROOT/hack/sbom-xpkg.sh" "$repo:v1.0.1"
+  [ "$status" -ne 0 ]
+  ! grep -q '^cosign attest ' "$CALLS"
+}
+
+@test "refuses an index with no linux platforms" {
+  stub docker "echo '{\"digest\":\"sha256:iii\",\"manifests\":[{\"digest\":\"sha256:uuu\",\"platform\":{\"architecture\":\"unknown\",\"os\":\"unknown\"}}]}'"
+  stub cosign
+  run "$ROOT/hack/sbom-xpkg.sh" "$repo:v1.0.1"
+  [ "$status" -eq 1 ]
+  [ "$output" = "$repo:v1.0.1: no linux platform manifests" ]
+  ! grep -q '^cosign \|^syft ' "$CALLS"
+}
+
+@test "prefixes each platform's SPDX IDs with its architecture in the merged SBOM" {
+  stub syft 'd=${2##*:}
+cat > "${4#spdx-json=}" <<JSON
+{"spdxVersion":"SPDX-2.3","SPDXID":"SPDXRef-DOCUMENT","name":"$d","documentNamespace":"https://example/$d","creationInfo":{"created":"2026-01-01T00:00:00Z","creators":["Tool: syft"]},
+ "documentDescribes":["SPDXRef-Package-x"],
+ "packages":[{"SPDXID":"SPDXRef-Package-x","name":"pkg-$d"}],
+ "files":[{"SPDXID":"SPDXRef-File-y","fileName":"/$d"}],
+ "relationships":[{"spdxElementId":"SPDXRef-DOCUMENT","relationshipType":"DESCRIBES","relatedSpdxElement":"SPDXRef-Package-x"},{"spdxElementId":"SPDXRef-Package-x","relationshipType":"CONTAINS","relatedSpdxElement":"SPDXRef-File-y"}]}
+JSON'
+  stub_cosign_missing ".*"
+  run "$ROOT/hack/sbom-xpkg.sh" "$repo:v1.0.1"
+  [ "$status" -eq 0 ]
+  p=$BATS_TEST_TMPDIR/predicate-iii
+  [ "$(jq -r .SPDXID "$p")" = SPDXRef-DOCUMENT ]
+  [ "$(jq -c '[.packages[] | [.SPDXID, .name]]' "$p")" = '[["SPDXRef-amd64-Package-x","pkg-aaa"],["SPDXRef-arm64-Package-x","pkg-bbb"]]' ]
+  [ "$(jq -c '[.files[] | [.SPDXID, .fileName]]' "$p")" = '[["SPDXRef-amd64-File-y","/aaa"],["SPDXRef-arm64-File-y","/bbb"]]' ]
+  [ "$(jq -c '[.relationships[] | [.spdxElementId, .relatedSpdxElement]]' "$p")" = '[["SPDXRef-DOCUMENT","SPDXRef-amd64-Package-x"],["SPDXRef-amd64-Package-x","SPDXRef-amd64-File-y"],["SPDXRef-DOCUMENT","SPDXRef-arm64-Package-x"],["SPDXRef-arm64-Package-x","SPDXRef-arm64-File-y"]]' ]
+  [ "$(jq -c .documentDescribes "$p")" = '["SPDXRef-amd64-Package-x","SPDXRef-arm64-Package-x"]' ]
+  [ "$(jq '[.packages[].SPDXID, .files[].SPDXID] | length == (unique | length)' "$p")" = true ]
+}
+
 @test "merges a platform SBOM that has no files" {
   stub syft "$syft_body"'
 f=${4#spdx-json=}

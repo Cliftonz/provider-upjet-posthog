@@ -26,9 +26,15 @@ attest() {
 
 manifest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}')
 index=$(jq -r .digest <<< "$manifest")
-mapfile -t platforms < <(jq -r '.manifests[] | select(.platform.os == "linux") | .digest' <<< "$manifest")
+list=$(jq -r '.manifests[] | select(.platform.os == "linux") | "\(.digest) \(.platform.architecture)"' <<< "$manifest")
+if [ -z "$list" ]; then
+  echo "$ref: no linux platform manifests" >&2
+  exit 1
+fi
+mapfile -t platforms <<< "$list"
 
-for d in "${platforms[@]}"; do
+for p in "${platforms[@]}"; do
+  d=${p% *}
   attested "$repo@$d" && continue
   sbom "$d"
   attest "$tmp/$d.json" "$repo@$d"
@@ -36,16 +42,26 @@ done
 
 attested "$repo@$index" && exit 0
 sboms=()
-for d in "${platforms[@]}"; do
+for p in "${platforms[@]}"; do
+  d=${p% *}
+  arch=${p#* }
   [ -f "$tmp/$d.json" ] || sbom "$d"
-  sboms+=("$tmp/$d.json")
+  jq --arg arch "$arch" '
+    def id: if . == "SPDXRef-DOCUMENT" then . else sub("^SPDXRef-"; "SPDXRef-\($arch)-") end;
+    .packages = [.packages // [] | .[] | .SPDXID |= id]
+    | .files = [.files // [] | .[] | .SPDXID |= id]
+    | .relationships = [.relationships // [] | .[] | .spdxElementId |= id | .relatedSpdxElement |= id]
+    | .documentDescribes = [.documentDescribes // [] | .[] | id]
+  ' "$tmp/$d.json" > "$tmp/$arch.json"
+  sboms+=("$tmp/$arch.json")
 done
 jq -s --arg name "$ref" --arg ns "https://$ref@$index" '
   .[0] + {
     name: $name,
     documentNamespace: $ns,
-    packages: [.[].packages // [] | .[]] | unique,
-    files: [.[].files // [] | .[]] | unique,
-    relationships: [.[].relationships // [] | .[]] | unique
+    documentDescribes: [.[].documentDescribes[]],
+    packages: [.[].packages[]],
+    files: [.[].files[]],
+    relationships: [.[].relationships[]]
   }' "${sboms[@]}" > "$tmp/index.json"
 attest "$tmp/index.json" "$repo@$index"
