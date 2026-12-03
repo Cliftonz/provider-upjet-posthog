@@ -21,6 +21,47 @@ spec:
 The same package is also published to GitHub Packages as
 `ghcr.io/cliftonz/provider-upjet-posthog`.
 
+## Verify
+
+Both registries carry keyless cosign signatures on the index and each
+platform image, an SPDX SBOM attestation per platform and merged on the
+index, and a SLSA provenance attestation.
+
+```sh
+IMG=xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.28
+ID='^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@'
+ISSUER=https://token.actions.githubusercontent.com
+
+cosign verify --certificate-identity-regexp "$ID" --certificate-oidc-issuer "$ISSUER" "$IMG"
+cosign verify-attestation --type spdxjson --certificate-identity-regexp "$ID" --certificate-oidc-issuer "$ISSUER" "$IMG"
+cosign verify-attestation --type slsaprovenance1 --certificate-identity-regexp "$ID" --certificate-oidc-issuer "$ISSUER" "$IMG"
+```
+
+To have Crossplane refuse unsigned images, start it with
+`--enable-signature-verification` and apply:
+
+```yaml
+apiVersion: pkg.crossplane.io/v1beta1
+kind: ImageConfig
+metadata:
+  name: provider-posthog-signature
+spec:
+  matchImages:
+    - prefix: xpkg.upbound.io/cliftonz/provider-upjet-posthog
+  verification:
+    provider: Cosign
+    cosign:
+      authorities:
+        - name: github-actions
+          keyless:
+            identities:
+              - issuer: https://token.actions.githubusercontent.com
+                subjectRegExp: ^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@
+```
+
+Upbound Marketplace fills its vulnerability and SBOM tabs only for Official
+packages, so verify this one with cosign directly.
+
 ## Configure
 
 ```yaml
