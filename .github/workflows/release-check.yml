@@ -39,6 +39,13 @@ jobs:
         with:
           path: ~/.cache/posthog-e2e
           key: posthog-snapshot-${{ hashFiles('test/harness/images.env', 'test/harness/bootstrap.py', 'test/harness/manifests/**') }}
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Verify signatures and attestations
+        env:
+          VERSION: v${{ inputs.version }}
+        run: |
+          hack/verify-xpkg.sh "ghcr.io/cliftonz/provider-upjet-posthog:${VERSION}"
+          hack/verify-xpkg.sh "xpkg.upbound.io/cliftonz/provider-upjet-posthog:${VERSION}"
       - name: Install check and e2e of the released package
         timeout-minutes: 130
         env:
