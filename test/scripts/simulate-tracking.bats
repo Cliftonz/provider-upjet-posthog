@@ -27,6 +27,11 @@ esac'
   [[ $output == *"tracking v1.1.1 with v1.1.0 as our latest release"* ]]
 }
 
+@test "keeps a given SIM_LATEST when nothing is pending" {
+  SIM_LATEST=1.0.0 PENDING='' run "$ROOT/hack/simulate-tracking.sh"
+  [[ $output == *"tracking v1.1.1 with v1.0.0 as our latest release"* ]]
+}
+
 @test "uses our latest release when only SIM_VERSION is set" {
   SIM_VERSION=1.1.1 PENDING=1.1.0 run "$ROOT/hack/simulate-tracking.sh"
   [[ $output == *"tracking v1.1.1 with v1.0.10 as our latest release"* ]]
