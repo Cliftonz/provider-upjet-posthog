@@ -29,7 +29,7 @@ index, and a SLSA provenance attestation.
 
 ```sh
 IMG=xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.28
-ID='^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@'
+ID='^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@'
 ISSUER=https://token.actions.githubusercontent.com
 
 cosign verify --certificate-identity-regexp "$ID" --certificate-oidc-issuer "$ISSUER" "$IMG"
@@ -37,8 +37,8 @@ cosign verify-attestation --type spdxjson --certificate-identity-regexp "$ID" --
 cosign verify-attestation --type slsaprovenance1 --certificate-identity-regexp "$ID" --certificate-oidc-issuer "$ISSUER" "$IMG"
 ```
 
-To have Crossplane refuse unsigned images, start it with
-`--enable-signature-verification` and apply:
+To have Crossplane refuse images lacking the signature, SBOM or provenance,
+start it with `--enable-signature-verification` and apply:
 
 ```yaml
 apiVersion: pkg.crossplane.io/v1beta1
@@ -56,7 +56,12 @@ spec:
           keyless:
             identities:
               - issuer: https://token.actions.githubusercontent.com
-                subjectRegExp: ^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@
+                subjectRegExp: ^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@
+          attestations:
+            - name: sbom
+              predicateType: https://spdx.dev/Document
+            - name: provenance
+              predicateType: https://slsa.dev/provenance/v1
 ```
 
 Upbound Marketplace fills its vulnerability and SBOM tabs only for Official
