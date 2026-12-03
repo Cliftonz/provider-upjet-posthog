@@ -9,7 +9,11 @@ setup() {
   setup_stubs
   export GITHUB_SERVER_URL=https://github.com
   export GITHUB_REPOSITORY=Cliftonz/provider-upjet-posthog
-  export GITHUB_WORKFLOW_REF=Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@refs/tags/v1.0.1
+  export GITHUB_WORKFLOW_REF=Cliftonz/provider-upjet-posthog/.github/workflows/caller.yml@refs/heads/other
+  export ACTIONS_ID_TOKEN_REQUEST_TOKEN=request-token
+  export ACTIONS_ID_TOKEN_REQUEST_URL='https://token.example/?api-version=2.0'
+  payload=$(printf '{"job_workflow_ref":"Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@refs/heads/main","x":"??>"}' | base64 -w0 | tr '+/' '-_' | tr -d =)
+  stub curl "echo '{\"value\":\"header.$payload.signature\"}'"
   export GITHUB_REF=refs/tags/v1.0.1
   export GITHUB_SHA=abc123
   export GITHUB_EVENT_NAME=push
@@ -40,6 +44,9 @@ setup() {
   done
   ! grep -q 'sha256:att' "$CALLS"
   [ "$(jq -r .buildDefinition.buildType "$BATS_TEST_TMPDIR/predicate.json")" = https://actions.github.io/buildtypes/workflow/v1 ]
-  [ "$(jq -r .runDetails.builder.id "$BATS_TEST_TMPDIR/predicate.json")" = "https://github.com/$GITHUB_WORKFLOW_REF" ]
+  grep -qxF "curl -fsS -H Authorization: bearer request-token https://token.example/?api-version=2.0&audience=sigstore" "$CALLS"
+  [ "$(jq -r .runDetails.builder.id "$BATS_TEST_TMPDIR/predicate.json")" = https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@refs/heads/main ]
+  [ "$(jq -r .buildDefinition.externalParameters.workflow.ref "$BATS_TEST_TMPDIR/predicate.json")" = refs/tags/v1.0.1 ]
+  [ "$(jq -r .buildDefinition.externalParameters.workflow.path "$BATS_TEST_TMPDIR/predicate.json")" = .github/workflows/publish-provider-package.yml ]
   [ "$(jq -r .runDetails.metadata.invocationId "$BATS_TEST_TMPDIR/predicate.json")" = https://github.com/Cliftonz/provider-upjet-posthog/actions/runs/333/attempts/2 ]
 }

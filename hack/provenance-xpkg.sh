@@ -8,14 +8,15 @@ set -euo pipefail
 
 ref=$1
 repo=${ref%:*}
-workflow=${GITHUB_WORKFLOW_REF#"$GITHUB_REPOSITORY"/}
+job_workflow_ref=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sigstore" \
+  | jq -r '.value | split(".")[1] | gsub("-"; "+") | gsub("_"; "/") | . + "=" * ((4 - length % 4) % 4) | @base64d | fromjson | .job_workflow_ref')
+workflow=${job_workflow_ref#*/*/}
 predicate=$(mktemp)
 jq -n \
   --arg server "$GITHUB_SERVER_URL" \
   --arg repository "$GITHUB_REPOSITORY" \
-  --arg workflow_ref "$GITHUB_WORKFLOW_REF" \
+  --arg job_workflow_ref "$job_workflow_ref" \
   --arg workflow_path "${workflow%%@*}" \
-  --arg workflow_git_ref "${workflow#*@}" \
   --arg ref "$GITHUB_REF" \
   --arg sha "$GITHUB_SHA" \
   --arg event_name "$GITHUB_EVENT_NAME" \
@@ -28,7 +29,7 @@ jq -n \
     buildDefinition: {
       buildType: "https://actions.github.io/buildtypes/workflow/v1",
       externalParameters: {
-        workflow: {ref: $workflow_git_ref, repository: "\($server)/\($repository)", path: $workflow_path}
+        workflow: {ref: $ref, repository: "\($server)/\($repository)", path: $workflow_path}
       },
       internalParameters: {
         github: {event_name: $event_name, repository_id: $repository_id, repository_owner_id: $repository_owner_id, runner_environment: $runner_environment}
@@ -36,7 +37,7 @@ jq -n \
       resolvedDependencies: [{uri: "git+\($server)/\($repository)@\($ref)", digest: {gitCommit: $sha}}]
     },
     runDetails: {
-      builder: {id: "\($server)/\($workflow_ref)"},
+      builder: {id: "\($server)/\($job_workflow_ref)"},
       metadata: {invocationId: "\($server)/\($repository)/actions/runs/\($run_id)/attempts/\($run_attempt)"}
     }
   }' > "$predicate"
