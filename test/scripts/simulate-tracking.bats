@@ -8,17 +8,26 @@ load helpers
 setup() {
   setup_stubs
   export TMPDIR=$BATS_TEST_TMPDIR
-  stub git 'case $1 in ls-remote) printf "x\trefs/tags/v%s\n" 1.0.0 1.0.1 1.0.2-rc.1 ;; esac'
+  stub git 'case "$*" in
+  ls-remote*) printf "x\trefs/tags/v%s\n" 1.0.0 1.1.0 1.1.1 1.1.2-rc.1 ;;
+  *" tag -l") printf "%s\n" v1.0.0 v1.0.10 v1.0.9 v1.0.11-rc.1 latest ;;
+  "clone "*) mkdir -p "$4" ;;
+esac'
+  stub tracking '[ "$1" = pending ] && echo "$PENDING"'
+  stub go "cp '$BATS_TEST_TMPDIR/bin/tracking' \"\$3\""
 }
 
-@test "refuses the oldest stable version without SIM_LATEST" {
-  SIM_VERSION=1.0.0 run "$ROOT/hack/simulate-tracking.sh"
-  [ "$status" -eq 1 ]
-  [[ $output == *"v1.0.0 is not a stable upstream release with a predecessor; set SIM_LATEST"* ]]
+@test "defaults to the next pending version after our latest release" {
+  PENDING=1.1.0 run "$ROOT/hack/simulate-tracking.sh"
+  [[ $output == *"tracking v1.1.0 with v1.0.10 as our latest release"* ]]
 }
 
-@test "refuses a version that is not a stable tag without SIM_LATEST" {
-  SIM_VERSION=1.0.2-rc.1 run "$ROOT/hack/simulate-tracking.sh"
-  [ "$status" -eq 1 ]
-  [[ $output == *"v1.0.2-rc.1 is not a stable upstream release with a predecessor; set SIM_LATEST"* ]]
+@test "falls back to the newest upstream release and its predecessor when nothing is pending" {
+  PENDING='' run "$ROOT/hack/simulate-tracking.sh"
+  [[ $output == *"tracking v1.1.1 with v1.1.0 as our latest release"* ]]
+}
+
+@test "uses our latest release when only SIM_VERSION is set" {
+  SIM_VERSION=1.1.1 PENDING=1.1.0 run "$ROOT/hack/simulate-tracking.sh"
+  [[ $output == *"tracking v1.1.1 with v1.0.10 as our latest release"* ]]
 }
