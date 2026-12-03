@@ -39,7 +39,7 @@ setup() {
   [ "$status" -eq 0 ]
   grep -qxF "docker buildx imagetools inspect registry.example/org/repo:v1.0.1 --format {{json .Manifest}}" "$CALLS"
   for d in index amd arm; do
-    grep -qxF "cosign verify-attestation --type slsaprovenance1 --certificate-identity-regexp ^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@ --certificate-oidc-issuer https://token.actions.githubusercontent.com registry.example/org/repo@sha256:$d" "$CALLS"
+    grep -qxF "cosign verify-attestation --type slsaprovenance1 --certificate-identity-regexp ^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@ --certificate-oidc-issuer https://token.actions.githubusercontent.com registry.example/org/repo@sha256:$d" "$CALLS"
     grep -qx "cosign attest --yes --type slsaprovenance1 --predicate [^ ]* registry.example/org/repo@sha256:$d" "$CALLS"
   done
   ! grep -q 'sha256:att' "$CALLS"
