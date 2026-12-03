@@ -6,7 +6,7 @@
 load helpers
 
 repo=registry.example/org/repo
-verify="cosign verify-attestation --type spdxjson --certificate-identity-regexp ^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@ --certificate-oidc-issuer https://token.actions.githubusercontent.com"
+verify="cosign verify-attestation --type spdxjson --certificate-identity-regexp ^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@ --certificate-oidc-issuer https://token.actions.githubusercontent.com"
 
 setup() {
   setup_stubs

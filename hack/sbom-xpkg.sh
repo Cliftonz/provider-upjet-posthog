@@ -9,7 +9,7 @@ set -euo pipefail
 ref=$1
 repo=${ref%:*}
 issuer=https://token.actions.githubusercontent.com
-identity='^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@'
+identity='^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@'
 tmp=$(mktemp -d)
 
 attested() {
