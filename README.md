@@ -25,7 +25,8 @@ The same package is also published to GitHub Packages as
 
 Both registries carry keyless cosign signatures on the index and each
 platform image, an SPDX SBOM attestation per platform and merged on the
-index, and a SLSA provenance attestation.
+index, and a SLSA provenance attestation on the index and each platform
+image.
 
 ```sh
 IMG=xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.28
@@ -48,6 +49,7 @@ metadata:
 spec:
   matchImages:
     - prefix: xpkg.upbound.io/cliftonz/provider-upjet-posthog
+    - prefix: ghcr.io/cliftonz/provider-upjet-posthog
   verification:
     provider: Cosign
     cosign:
