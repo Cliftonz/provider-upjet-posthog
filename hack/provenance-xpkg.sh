@@ -43,11 +43,10 @@ jq -n \
   }' > "$predicate"
 
 manifest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}')
-for digest in $(jq -r '.digest, (.manifests[] | select(.platform.os == "linux") | .digest)' <<< "$manifest"); do
-  if cosign verify-attestation --type slsaprovenance1 \
+digests=$(jq -r '.digest, (.manifests[] | select(.platform.os == "linux") | .digest)' <<< "$manifest")
+for digest in $digests; do
+  cosign verify-attestation --type slsaprovenance1 \
     --certificate-identity-regexp '^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@' \
-    --certificate-oidc-issuer https://token.actions.githubusercontent.com "$repo@$digest" > /dev/null; then
-    continue
-  fi
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com "$repo@$digest" > /dev/null && continue
   cosign attest --yes --type slsaprovenance1 --predicate "$predicate" "$repo@$digest"
 done

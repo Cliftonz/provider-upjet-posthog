@@ -33,6 +33,14 @@ setup() {
   ! grep -q '^cosign attest ' "$CALLS"
 }
 
+@test "fails without attesting when the platform manifests cannot be read" {
+  stub docker "echo '{\"digest\":\"sha256:index\",\"manifests\":null}'"
+  stub cosign "[ \"\$1\" = attest ]"
+  run "$ROOT/hack/provenance-xpkg.sh" registry.example/org/repo:v1.0.1
+  [ "$status" -ne 0 ]
+  ! grep -q '^cosign attest ' "$CALLS"
+}
+
 @test "attests the index and each linux platform manifest with the workflow provenance" {
   stub cosign "[ \"\$1\" = attest ] && cp \"\$6\" '$BATS_TEST_TMPDIR/predicate.json'; [ \"\$1\" = attest ]"
   run "$ROOT/hack/provenance-xpkg.sh" registry.example/org/repo:v1.0.1
