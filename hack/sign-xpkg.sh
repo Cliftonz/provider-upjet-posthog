@@ -8,7 +8,7 @@ set -euo pipefail
 
 ref=$1
 issuer=https://token.actions.githubusercontent.com
-identity='^https://github.com/Cliftonz/provider-upjet-posthog/.github/workflows/publish-provider-package.yml@'
+identity='^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@'
 digest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}' | jq -r .digest)
 pinned=${ref%:*}@${digest}
 
