@@ -37,3 +37,12 @@ setup() {
   run "$ROOT/hack/verify-xpkg.sh" registry.example/org/repo:v1.0.1
   [ "$status" -eq 1 ]
 }
+
+@test "fails without verifying when there are no linux platform manifests" {
+  stub docker "echo '{\"digest\":\"sha256:index\",\"manifests\":[{\"digest\":\"sha256:attest\",\"platform\":{\"os\":\"unknown\",\"architecture\":\"unknown\"}}]}'"
+  stub cosign
+  run "$ROOT/hack/verify-xpkg.sh" registry.example/org/repo:v1.0.1
+  [ "$status" -eq 1 ]
+  [ "$output" = "registry.example/org/repo:v1.0.1: no linux platform manifests" ]
+  ! grep -q '^cosign ' "$CALLS"
+}

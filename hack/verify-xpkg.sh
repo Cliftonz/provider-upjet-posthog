@@ -14,8 +14,12 @@ identity=(
 )
 
 manifest=$(docker buildx imagetools inspect "$ref" --format '{{json .Manifest}}')
-digests=$(jq -r '.digest, (.manifests[] | select(.platform.os == "linux") | .digest)' <<< "$manifest")
-for digest in $digests; do
+platforms=$(jq -r '.manifests[] | select(.platform.os == "linux") | .digest' <<< "$manifest")
+if [ -z "$platforms" ]; then
+  echo "$ref: no linux platform manifests" >&2
+  exit 1
+fi
+for digest in $(jq -r .digest <<< "$manifest") $platforms; do
   cosign verify "${identity[@]}" "$repo@$digest" > /dev/null
   cosign verify-attestation --type spdxjson "${identity[@]}" "$repo@$digest" > /dev/null
   cosign verify-attestation --type slsaprovenance1 "${identity[@]}" "$repo@$digest" > /dev/null
