@@ -39,6 +39,7 @@ for ref in "${refs[@]}"; do
   make controlplane.up KIND_CLUSTER_NAME="$check" \
     CROSSPLANE_VERSION="$(sed -n 's/^ *version: ">=v\(.*\)"$/\1/p' package/crossplane.yaml)"
   kubectl -n crossplane-system wait --for=condition=Available deployment --all --timeout=5m
+  kubectl delete managedresourceactivationpolicy default
   kubectl apply -f - <<EOF
 apiVersion: pkg.crossplane.io/v1
 kind: Provider
@@ -47,6 +48,22 @@ metadata:
 spec:
   package: $ref
 EOF
+  kubectl wait provider.pkg/provider-posthog --for=condition=Installed --timeout=5m
+  revision=$(kubectl get provider.pkg/provider-posthog -o jsonpath='{.status.currentRevision}')
+  kubectl wait "providerrevision/$revision" --for=condition=RuntimeActive=False --timeout=5m
+  [ "$(kubectl get "providerrevision/$revision" -o jsonpath='{.status.conditions[?(@.type=="RuntimeActive")].reason}')" = AwaitingActivation ]
+  [ "$(kubectl -n crossplane-system get "deployment/$revision" -o jsonpath='{.spec.replicas}')" = 0 ]
+  kubectl apply -f - <<EOF
+apiVersion: apiextensions.crossplane.io/v1alpha1
+kind: ManagedResourceActivationPolicy
+metadata:
+  name: provider-posthog
+spec:
+  activate:
+    - "*.posthog.m.clifton.quest"
+EOF
+  kubectl wait "providerrevision/$revision" --for=condition=RuntimeActive --timeout=5m
+  kubectl -n crossplane-system wait "deployment/$revision" --for=condition=Available --timeout=5m
   cluster/test/setup.sh
   key="install-check-$(date +%s)"
   kubectl apply -f - <<EOF

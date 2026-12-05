@@ -233,7 +233,7 @@ metadata:
     friendly-name.meta.crossplane.io: Provider PostHog
 spec:
   crossplane:
-    version: ">=v2.0.0"
+    version: ">=v2.5.0"
 ```
 
 The PostHog name is used descriptively only; no PostHog logo until PostHog grants permission. The package icon, chosen by the human, is `extensions/icons/icon.svg` (the 1000x1000 PNG `dadd-ai-1.png` embedded in a square SVG), appended to each pushed package as Upbound Marketplace extensions and shown at the top of `README.md`.
