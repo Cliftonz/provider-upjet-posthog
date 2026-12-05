@@ -23,16 +23,17 @@ The same package is also published to GitHub Packages as
 
 ### Scale to zero until activated
 
-The provider needs Crossplane 2.5.0 or later and declares the `SafeStart`
-capability, so Crossplane keeps its Deployment at 0 replicas until one of its
-ManagedResourceDefinitions is active. The Crossplane Helm chart activates
-everything by default; to keep the provider scaled to zero, install
-Crossplane with `--set provider.defaultActivations=null`, or delete the
-policy it created with `kubectl delete managedresourceactivationpolicy default`.
-Until a policy activates a PostHog kind, `kubectl get pkgrev` shows
-`RUNTIME-ACTIVE` `False`, and the revision's `RuntimeActive` condition and the
-Provider's `Healthy` condition carry reason `AwaitingActivation`. To start the
-provider, apply:
+The provider needs Crossplane 2.5.0 or later; on Crossplane 2.0 to 2.4, pin
+`v1.0.28`. It declares the `SafeStart` capability, so Crossplane keeps its
+Deployment at 0 replicas until one of its ManagedResourceDefinitions is
+active. The Crossplane Helm chart activates everything by default; to keep the
+provider scaled to zero, install Crossplane with
+`provider.defaultActivations: []`, or delete the policy it created with
+`kubectl delete managedresourceactivationpolicy default`. Either works only
+before the provider is first activated, because activation is one way.
+Until a policy activates a PostHog kind, the ProviderRevision's
+`RuntimeActive` condition is `False` with reason `AwaitingActivation`. To
+start the provider, apply:
 
 ```yaml
 apiVersion: apiextensions.crossplane.io/v1alpha1

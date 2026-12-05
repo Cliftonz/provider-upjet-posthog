@@ -21,3 +21,13 @@ setup() {
   [ "$status" -ne 0 ]
   [[ $output == *"VERSION is required, e.g. VERSION=v1.0.27"* ]]
 }
+
+@test "CROSSPLANE_VERSION is the package's minimum Crossplane" {
+  mkdir "$BATS_TEST_TMPDIR/package"
+  cp Makefile "$BATS_TEST_TMPDIR/"
+  printf 'spec:\n  crossplane:\n    version: ">=v9.8.7"\n' > "$BATS_TEST_TMPDIR/package/crossplane.yaml"
+  cd "$BATS_TEST_TMPDIR"
+  run make -s --eval 'crossplane-version: ; @echo $(CROSSPLANE_VERSION)' crossplane-version
+  [ "$status" -eq 0 ]
+  [ "$output" = 9.8.7 ]
+}
