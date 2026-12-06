@@ -46,7 +46,7 @@ GO_SUBDIRS += cmd internal apis
 KIND_VERSION = v0.32.0
 CROSSPLANE_CLI_VERSION = v2.2.1
 # for e2e testing
-CROSSPLANE_VERSION = 2.2.1
+CROSSPLANE_VERSION = $(shell sed -n 's/^ *version: ">=v\(.*\)"$$/\1/p' package/crossplane.yaml)
 -include build/makelib/k8s_tools.mk
 
 # ====================================================================================

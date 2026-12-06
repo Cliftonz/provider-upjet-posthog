@@ -21,6 +21,30 @@ spec:
 The same package is also published to GitHub Packages as
 `ghcr.io/cliftonz/provider-upjet-posthog`.
 
+### Scale to zero until activated
+
+Scale to zero needs Crossplane 2.5.0 or later; on older Crossplane the
+provider installs and runs normally. It declares the `SafeStart` capability,
+so Crossplane keeps its Deployment at 0 replicas until one of its
+ManagedResourceDefinitions is active. The Crossplane Helm chart activates everything by default; to keep the
+provider scaled to zero, install Crossplane with
+`provider.defaultActivations: []`, or delete the policy it created with
+`kubectl delete managedresourceactivationpolicy default`. Either works only
+before the provider is first activated, because activation is one way.
+Until a policy activates a PostHog kind, the ProviderRevision's
+`RuntimeActive` condition is `False` with reason `AwaitingActivation`. To
+start the provider, apply:
+
+```yaml
+apiVersion: apiextensions.crossplane.io/v1alpha1
+kind: ManagedResourceActivationPolicy
+metadata:
+  name: provider-posthog
+spec:
+  activate:
+    - "*.posthog.m.clifton.quest"
+```
+
 ## Verify
 
 Both registries carry keyless cosign signatures on the index and each
