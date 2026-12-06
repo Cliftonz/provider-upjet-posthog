@@ -11,8 +11,6 @@ version=$1
 cluster=${E2E_CLUSTER:-posthog-e2e}
 check=$cluster-install
 refs=("xpkg.upbound.io/cliftonz/provider-upjet-posthog:$version" "ghcr.io/cliftonz/provider-upjet-posthog:$version")
-crossplane=$(sed -n 's/^ *version: ">=v\(.*\)"$/\1/p' package/crossplane.yaml)
-[ -n "$crossplane" ] || { echo "install-check: no spec.crossplane.version in package/crossplane.yaml" >&2; exit 1; }
 work=$(mktemp -d)
 trap 'kind delete cluster --name "$check"; rm -rf "$work"' EXIT
 
@@ -38,7 +36,7 @@ UPTEST_CLOUD_CREDENTIALS="$(jq -n --arg api_key "$POSTHOG_API_KEY" --arg host "h
 export UPTEST_CLOUD_CREDENTIALS
 for ref in "${refs[@]}"; do
   kind create cluster --name "$check" --image "$(sed -n 's/^KIND_NODE_IMAGE=//p' test/harness/images.env)" --kubeconfig "$KUBECONFIG"
-  make controlplane.up KIND_CLUSTER_NAME="$check" CROSSPLANE_VERSION="$crossplane"
+  make controlplane.up KIND_CLUSTER_NAME="$check" CROSSPLANE_VERSION=2.5.0
   kubectl -n crossplane-system wait --for=condition=Available deployment --all --timeout=5m
   kubectl delete managedresourceactivationpolicy default
   kubectl apply -f - <<EOF

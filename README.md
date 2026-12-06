@@ -23,10 +23,10 @@ The same package is also published to GitHub Packages as
 
 ### Scale to zero until activated
 
-The provider needs Crossplane 2.5.0 or later; on Crossplane 2.0 to 2.4, pin
-`v1.0.28`. It declares the `SafeStart` capability, so Crossplane keeps its
-Deployment at 0 replicas until one of its ManagedResourceDefinitions is
-active. The Crossplane Helm chart activates everything by default; to keep the
+Scale to zero needs Crossplane 2.5.0 or later; on older Crossplane the
+provider installs and runs normally. It declares the `SafeStart` capability,
+so Crossplane keeps its Deployment at 0 replicas until one of its
+ManagedResourceDefinitions is active. The Crossplane Helm chart activates everything by default; to keep the
 provider scaled to zero, install Crossplane with
 `provider.defaultActivations: []`, or delete the policy it created with
 `kubectl delete managedresourceactivationpolicy default`. Either works only

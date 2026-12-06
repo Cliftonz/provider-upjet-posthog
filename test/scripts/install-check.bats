@@ -10,9 +10,8 @@ bats_require_minimum_version 1.5.0
 setup() {
   setup_stubs
   cd "$BATS_TEST_TMPDIR"
-  mkdir -p hack package test/harness/.out cluster/test
+  mkdir -p hack test/harness/.out cluster/test
   cp "$ROOT/hack/install-check.sh" hack/
-  cp "$ROOT/package/crossplane.yaml" package/
   cp "$ROOT/test/harness/images.env" test/harness/
   printf 'POSTHOG_API_KEY=key\nPOSTHOG_HOST=http://localhost\nPOSTHOG_PROJECT_ID=1\nPOSTHOG_ORGANIZATION_ID=org\n' > test/harness/.out/posthog-e2e.env
   printf '#!/usr/bin/env bash\necho "setup.sh" >> "%s"\n' "$CALLS" > cluster/test/setup.sh
@@ -36,6 +35,8 @@ steps() {
 }
 
 @test "installs each package on Crossplane 2.5.0 scaled to zero until a policy activates every PostHog kind" {
+  mkdir package
+  printf 'spec:\n  crossplane:\n    version: ">=v9.8.7"\n' > package/crossplane.yaml
   run hack/install-check.sh v1.2.3
   [ "$status" -eq 0 ]
   expected_per_ref='make controlplane.up KIND_CLUSTER_NAME=posthog-e2e-install CROSSPLANE_VERSION=2.5.0
@@ -63,12 +64,4 @@ apply FeatureFlag'
   [ "$status" -ne 0 ]
   [ "$(steps | tail -1)" = "kubectl wait providerrevision/provider-posthog-0123456789ab --for=condition=RuntimeActive=False --timeout=5m" ]
   [ "$stderr" = "install-check: deployment/provider-posthog-0123456789ab has 1 replicas, want 0" ]
-}
-
-@test "fails before creating a cluster when package/crossplane.yaml has no minimum Crossplane version" {
-  sed -i '/version: ">=v/d' package/crossplane.yaml
-  run --separate-stderr hack/install-check.sh v1.2.3
-  [ "$status" -ne 0 ]
-  [ "$stderr" = "install-check: no spec.crossplane.version in package/crossplane.yaml" ]
-  ! grep -q '^kind create' "$CALLS"
 }
