@@ -11,7 +11,6 @@ metadata:
     uptest.upbound.io/update-parameter: '{"level":"admin"}'
 spec:
   forProvider:
-    organizationId: "@current"
     userUuid: ${data.POSTHOG_TEST_USER_UUID}
     level: member
     retainOnDestroy: true

@@ -29,7 +29,6 @@ metadata:
     meta.upbound.io/example-id: project/v1alpha1/member
 spec:
   forProvider:
-    organizationId: "@current"
     userUuid: ${data.POSTHOG_TEST_USER_UUID}
     level: member
     retainOnDestroy: true

@@ -104,7 +104,7 @@ metadata:
 stringData:
   credentials: |
     {"api_key": "phx_...", "host": "https://us.posthog.com",
-     "organization_id": "@current", "project_id": "12345"}
+     "organization_id": "00000000-0000-0000-0000-000000000000", "project_id": "12345"}
 ---
 apiVersion: posthog.m.clifton.quest/v1beta1
 kind: ProviderConfig

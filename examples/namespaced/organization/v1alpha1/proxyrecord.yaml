@@ -10,7 +10,6 @@ metadata:
     uptest.upbound.io/timeout: "600"
 spec:
   forProvider:
-    organizationId: "@current"
     domain: proxy-e2e.example.com
   providerConfigRef:
     kind: ProviderConfig
