@@ -6,7 +6,6 @@
 load helpers
 
 @test "examples and README do not use the @current organization alias" {
-  run grep -rn '@current' "$ROOT/examples/namespaced" "$ROOT/README.md"
-  echo "$output"
+  run grep -r '@current' "$ROOT/examples/namespaced" "$ROOT/README.md"
   [ "$status" -eq 1 ]
 }
