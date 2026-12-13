@@ -62,7 +62,7 @@
 
 ## organization
 
-- Org Members set retainOnDestroy true and organizationId "@current"; reason: the harness bootstraps a single org and deletion must not remove the test user.
+- Org Members set retainOnDestroy true and omit organizationId, so they inherit the ProviderConfig organization; reason: the harness bootstraps a single org and deletion must not remove the test user, and upstream v1.0.31 removed the current-organization alias.
 - uptest fills ${data.POSTHOG_TEST_USER_UUID} from the data source hack/e2e.sh writes.
 - organization/member.yaml updates level to admin; the org Member inside project/member.yaml carries the project example-id and is not updated, so the two never disagree on the shared membership.
 - ProxyRecord has no in-place updatable field, so uptest skips its update step.
