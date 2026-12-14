@@ -17,6 +17,7 @@ spec:
     autocaptureWebVitalsOptIn: false
     capturePerformanceOptIn: true
     cookielessServerHashMode: 0
+    eventsRetentionMonths: 12
     heatmapsOptIn: true
     projectIdSelector:
       matchLabels:

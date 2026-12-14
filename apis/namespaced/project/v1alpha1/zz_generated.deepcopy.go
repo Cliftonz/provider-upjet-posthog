@@ -811,6 +811,11 @@ func (in *SettingsInitParameters) DeepCopyInto(out *SettingsInitParameters) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.EventsRetentionMonths != nil {
+		in, out := &in.EventsRetentionMonths, &out.EventsRetentionMonths
+		*out = new(float64)
+		**out = **in
+	}
 	if in.HeatmapsOptIn != nil {
 		in, out := &in.HeatmapsOptIn, &out.HeatmapsOptIn
 		*out = new(bool)
@@ -950,6 +955,11 @@ func (in *SettingsObservation) DeepCopyInto(out *SettingsObservation) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.EventsRetentionMonths != nil {
+		in, out := &in.EventsRetentionMonths, &out.EventsRetentionMonths
+		*out = new(float64)
+		**out = **in
+	}
 	if in.HeatmapsOptIn != nil {
 		in, out := &in.HeatmapsOptIn, &out.HeatmapsOptIn
 		*out = new(bool)
@@ -1049,6 +1059,11 @@ func (in *SettingsParameters) DeepCopyInto(out *SettingsParameters) {
 	}
 	if in.CookielessServerHashMode != nil {
 		in, out := &in.CookielessServerHashMode, &out.CookielessServerHashMode
+		*out = new(float64)
+		**out = **in
+	}
+	if in.EventsRetentionMonths != nil {
+		in, out := &in.EventsRetentionMonths, &out.EventsRetentionMonths
 		*out = new(float64)
 		**out = **in
 	}

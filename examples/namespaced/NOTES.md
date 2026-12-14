@@ -96,6 +96,7 @@
 - Experiment holdoutId: needs a holdout, which no kind manages.
 - logs AlertDestination slackChannelId, slackChannelName and slackWorkspaceId: need a Slack integration.
 - project Member role: see project above.
+- project Settings eventsRetentionMonths: only organization admins may set it and a shorter period permanently deletes older events at PostHog's next monthly cleanup, so the example leaves it out (human ruling, 2026-12-13).
 - Survey archived, formContentJson, translationsJson, linkedFlagId, linkedInsightId and targetingFlagId: upstream documents no shape for formContentJson and translationsJson; the others were not added in this pass.
 - Survey targetingFlagFiltersJson: see Known gaps.
 - AccessControl organizationMember and resourceId: member-scoped and object-scoped rules; not added in this pass.
