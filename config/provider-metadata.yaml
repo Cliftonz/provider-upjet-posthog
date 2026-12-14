@@ -1016,7 +1016,7 @@ resources:
             joined_at: (String) Timestamp when the user joined the organization.
             last_name: (String) The last name of the user.
             level: (String) The access level for the member. Valid values are 'member', 'admin', or 'owner'. Defaults to 'member'.
-            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
+            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
             retain_on_destroy: (Boolean) If true, the user will remain in the organization when this resource is destroyed. Defaults to false.
             user_uuid: (String) The UUID of the user. Use the posthog_user data source to look up users by email.
         importStatements:
@@ -1032,7 +1032,7 @@ resources:
             api_token: (String, Sensitive) The API token for this project. This is used to send events to PostHog.
             id: (Number) The numeric identifier of the project.
             name: (String) The name of the project.
-            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
+            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
             timezone: (String) The timezone for this project (e.g., 'UTC', 'America/New_York', 'Europe/London'). Defaults to 'UTC'.
         importStatements:
             - |-
@@ -1183,7 +1183,7 @@ resources:
               terraform import posthog_project_settings.example your-project-id
     posthog_proxy_record:
         subCategory: ""
-        description: Manages an organization-scoped PostHog custom domain proxy record. The resource is immutable — changing the domain triggers replacement, and there is no in-place update path. Create returns immediately with a target_cname; converging to status = "valid" requires DNS to point at that target and is driven outside Terraform.
+        description: Manages an organization-scoped PostHog custom domain proxy record. PostHog cannot update a proxy record, so changing the domain triggers replacement. The only in-place change is organization_id moving off the retired "@current" alias. Create returns immediately with a target_cname; converging to status = "valid" requires DNS to point at that target and is driven outside Terraform.
         name: posthog_proxy_record
         title: posthog_proxy_record Resource - posthog
         examples:
@@ -1199,7 +1199,7 @@ resources:
             domain: (String) The custom domain to provision in PostHog. Configured values are normalised to lowercase with no trailing dot, so Example.COM. and example.com plan as the same value.
             id: (String) The UUID of the proxy record.
             message: (String) Additional status detail returned by PostHog, when present.
-            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
+            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
             status: (String) The current provisioning status reported by PostHog.
             target_cname: '(String) The PostHog-managed CNAME target that your DNS record must point to. Normalised without a trailing dot, ready to use as DNS record content. If your DNS provider requires the DNS-canonical dotted form (e.g. hashicorp/dns), append it yourself: "${posthog_proxy_record.example.target_cname}.".'
             updated_at: (String) Timestamp when the proxy record was last updated.
@@ -1230,7 +1230,7 @@ resources:
             created_by: (String) UUID of the user who created the role.
             id: (String) The UUID of the role.
             name: (String) The name of the role.
-            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
+            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
         importStatements:
             - |-
               # Import a role using the format: organization_id/role_id
@@ -1260,7 +1260,7 @@ resources:
         argumentDocs:
             id: (String) The UUID of the role membership.
             joined_at: (String) Timestamp when the user joined the role.
-            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
+            organization_id: (String) Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
             role_id: (String) The UUID of the role.
             user_email: (String) The email address of the user.
             user_uuid: (String) The UUID of the user to add to the role.
