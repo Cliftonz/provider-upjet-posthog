@@ -15,7 +15,7 @@ import (
 
 type HogFunctionInitParameters struct {
 
-	// Description of the Hog function.
+	// Description of the Hog function. When omitted, the function keeps the description it has in PostHog; a new function created from a template gets the template's. Set it to an empty string to clear it. To clear a template's description, first create the function without `description`: creating it with an empty string fails, because PostHog fills in the template's.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// Whether the Hog function is enabled. Defaults to true.
@@ -72,7 +72,7 @@ type HogFunctionInitParameters struct {
 
 type HogFunctionObservation struct {
 
-	// Description of the Hog function.
+	// Description of the Hog function. When omitted, the function keeps the description it has in PostHog; a new function created from a template gets the template's. Set it to an empty string to clear it. To clear a template's description, first create the function without `description`: creating it with an empty string fails, because PostHog fills in the template's.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// Whether the Hog function is enabled. Defaults to true.
@@ -119,7 +119,7 @@ type HogFunctionObservation struct {
 
 type HogFunctionParameters struct {
 
-	// Description of the Hog function.
+	// Description of the Hog function. When omitted, the function keeps the description it has in PostHog; a new function created from a template gets the template's. Set it to an empty string to clear it. To clear a template's description, first create the function without `description`: creating it with an empty string fails, because PostHog fills in the template's.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
