@@ -13,7 +13,7 @@ require (
 	github.com/crossplane/upjet/v2 v2.5.1
 	github.com/google/go-cmp v0.7.0
 	github.com/pkg/errors v0.9.1
-	github.com/posthog/terraform-provider v1.1.2
+	github.com/posthog/terraform-provider v1.1.3
 	google.golang.org/grpc v1.83.2
 	k8s.io/api v0.36.3
 	k8s.io/apiextensions-apiserver v0.36.3
