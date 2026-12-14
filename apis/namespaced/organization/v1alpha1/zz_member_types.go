@@ -19,8 +19,8 @@ type MemberInitParameters struct {
 	// The access level for the member. Valid values are 'member', 'admin', or 'owner'. Defaults to 'member'.
 	Level *string `json:"level,omitempty" tf:"level,omitempty"`
 
-	// level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
-	// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+	// level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
+	// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
 	OrganizationID *string `json:"organizationId,omitempty" tf:"organization_id,omitempty"`
 
 	// (Boolean) If true, the user will remain in the organization when this resource is destroyed. Defaults to false.
@@ -61,8 +61,8 @@ type MemberObservation struct {
 	// The access level for the member. Valid values are 'member', 'admin', or 'owner'. Defaults to 'member'.
 	Level *string `json:"level,omitempty" tf:"level,omitempty"`
 
-	// level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
-	// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+	// level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
+	// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
 	OrganizationID *string `json:"organizationId,omitempty" tf:"organization_id,omitempty"`
 
 	// (Boolean) If true, the user will remain in the organization when this resource is destroyed. Defaults to false.
@@ -81,8 +81,8 @@ type MemberParameters struct {
 	// +kubebuilder:validation:Optional
 	Level *string `json:"level,omitempty" tf:"level,omitempty"`
 
-	// level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
-	// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+	// level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
+	// Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
 	// +kubebuilder:validation:Optional
 	OrganizationID *string `json:"organizationId,omitempty" tf:"organization_id,omitempty"`
 

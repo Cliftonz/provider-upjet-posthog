@@ -35,9 +35,9 @@ spec:
     schema:
       openAPIV3Schema:
         description: ProxyRecord is the Schema for the ProxyRecords API. Manages an
-          organization-scoped PostHog custom domain proxy record. The resource is
-          immutable — changing the domain triggers replacement, and there is no in-place
-          update path.
+          organization-scoped PostHog custom domain proxy record. PostHog cannot update
+          a proxy record, so changing the domain triggers replacement. The only in-place
+          change is organization_id moving off the retired "@current" alias.
         properties:
           apiVersion:
             description: |-
@@ -68,8 +68,8 @@ spec:
                     type: string
                   organizationId:
                     description: |-
-                      level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
-                      Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+                      level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
+                      Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
                     type: string
                 type: object
               initProvider:
@@ -92,8 +92,8 @@ spec:
                     type: string
                   organizationId:
                     description: |-
-                      level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
-                      Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+                      level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
+                      Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
                     type: string
                 type: object
               managementPolicies:
@@ -189,8 +189,8 @@ spec:
                     type: string
                   organizationId:
                     description: |-
-                      level organization_id. Accepts an organization UUID, an organization slug, or the literal @current (the authenticated user's organization); slugs and @current are resolved to a UUID for API calls while your original value is preserved in state.
-                      Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID, an organization slug, or the literal `@current` (the authenticated user's organization); slugs and `@current` are resolved to a UUID for API calls while your original value is preserved in state.
+                      level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. @current is not accepted.
+                      Organization for this resource. Overrides the provider-level organization_id. Accepts an organization UUID or slug; slugs are resolved to a UUID for API calls while your original value is preserved in state. `@current` is not accepted.
                     type: string
                   status:
                     description: |-
