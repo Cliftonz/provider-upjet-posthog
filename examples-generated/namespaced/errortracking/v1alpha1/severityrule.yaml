@@ -1,0 +1,30 @@
+apiVersion: errortracking.posthog.m.clifton.quest/v1alpha1
+kind: SeverityRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: errortracking/v1alpha1/severityrule
+  labels:
+    testing.upbound.io/example-name: checkout
+  name: checkout
+  namespace: crossplane-system
+spec:
+  forProvider:
+    filtersJson: |-
+      ${jsonencode({
+          type = "AND"
+          values = [
+            {
+              type     = "event"
+              key      = "$exception_handled"
+              operator = "exact"
+              value    = false
+            },
+            {
+              type     = "event"
+              key      = "$exception_sources"
+              operator = "icontains"
+              value    = ["src/checkout/"]
+            }
+          ]
+        })}
+    severity: high

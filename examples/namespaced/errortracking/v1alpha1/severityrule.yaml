@@ -1,0 +1,18 @@
+apiVersion: errortracking.posthog.m.clifton.quest/v1alpha1
+kind: SeverityRule
+metadata:
+  name: example-severityrule
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: errortracking/v1alpha1/severityrule
+    uptest.upbound.io/post-assert-hook: 'testhooks/severityrule-api.sh'
+    uptest.upbound.io/pre-delete-hook: 'testhooks/severityrule-api.sh updated || exit 1'
+    uptest.upbound.io/post-delete-hook: 'testhooks/severityrule-api.sh deleted || exit 1'
+    uptest.upbound.io/update-parameter: '{"severity":"critical"}'
+spec:
+  forProvider:
+    severity: high
+    filtersJson: '{"type":"AND","values":[{"type":"event","key":"$exception_handled","operator":"exact","value":false},{"type":"event","key":"$exception_sources","operator":"icontains","value":["src/checkout/"]}]}'
+  providerConfigRef:
+    kind: ProviderConfig
+    name: default

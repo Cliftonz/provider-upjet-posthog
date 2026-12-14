@@ -1,0 +1,33 @@
+apiVersion: access.posthog.m.clifton.quest/v1alpha1
+kind: Role
+metadata:
+  name: example-assignmentrule-role
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: errortracking/v1alpha1/assignmentrule
+spec:
+  forProvider:
+    name: example-assignmentrule-role
+  providerConfigRef:
+    kind: ProviderConfig
+    name: default
+---
+apiVersion: errortracking.posthog.m.clifton.quest/v1alpha1
+kind: AssignmentRule
+metadata:
+  name: example-assignmentrule
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: errortracking/v1alpha1/assignmentrule
+    uptest.upbound.io/post-assert-hook: 'testhooks/assignmentrule-api.sh'
+    uptest.upbound.io/pre-delete-hook: 'testhooks/assignmentrule-api.sh updated || exit 1'
+    uptest.upbound.io/post-delete-hook: 'testhooks/assignmentrule-api.sh deleted || exit 1'
+    uptest.upbound.io/update-parameter: '{"filtersJson":"{\"type\":\"AND\",\"values\":[{\"type\":\"event\",\"key\":\"$exception_sources\",\"operator\":\"icontains\",\"value\":[\"src/billing-v2/\"]}]}"}'
+spec:
+  forProvider:
+    assigneeRoleIdRef:
+      name: example-assignmentrule-role
+    filtersJson: '{"type":"AND","values":[{"type":"event","key":"$exception_sources","operator":"icontains","value":["src/billing/"]}]}'
+  providerConfigRef:
+    kind: ProviderConfig
+    name: default
