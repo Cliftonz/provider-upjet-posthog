@@ -70,12 +70,12 @@ type AlertDestinationObservation struct {
 	// UUID of the `posthog_logs_alert` this destination notifies for.
 	AlertID *string `json:"alertId,omitempty" tf:"alert_id,omitempty"`
 
-	// (Set of String) UUIDs of the hog functions PostHog built for this destination, one per alert transition. Useful for finding the destination in the PostHog UI.
-	// UUIDs of the hog functions PostHog built for this destination, one per alert transition. Useful for finding the destination in the PostHog UI.
+	// (Set of String) UUIDs of the hog functions PostHog built for this destination, one per alert transition. Unset for a destination PostHog delivers without hog functions, which includes every destination created from 1.0.32 on.
+	// UUIDs of the hog functions PostHog built for this destination, one per alert transition. Unset for a destination PostHog delivers without hog functions, which includes every destination created from 1.0.32 on.
 	// +listType=set
 	HogFunctionIds []*string `json:"hogFunctionIds,omitempty" tf:"hog_function_ids,omitempty"`
 
-	// (String) The destination's hog_function_ids, sorted and joined by commas. PostHog gives a destination no id of its own.
+	// (String) The destination's id, destinations[].id in the logs alerts API. A destination PostHog has not given an id yet uses its hog_function_ids, sorted and joined by commas, until it has one.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// level project_id.
@@ -186,7 +186,7 @@ type AlertDestinationStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// AlertDestination is the Schema for the AlertDestinations API. Manage where a log alert https://posthog.com/docs/logs/alerts sends its notifications. A posthog_logs_alert with no destination still evaluates and reports its state, but notifies nobody. ~> Every attribute forces replacement. PostHog has no update endpoint for destinations, so changing a channel or a URL destroys the destination and creates a new one. There is a short window during the apply where the alert has no destination and would notify nobody if it fired. Each resource represents one user-visible destination. PostHog implements that destination as a group of hog functions, one per alert transition (firing, resolved, errored, auto-disabled), sharing the configuration below. The group has no id of its own, so this resource's id is the group's hog_function_ids, sorted and joined by commas. Those hog functions are owned by the alert: posthog_hog_function cannot create, update, or delete them.
+// AlertDestination is the Schema for the AlertDestinations API. Manage where a log alert https://posthog.com/docs/logs/alerts sends its notifications. A posthog_logs_alert with no destination still evaluates and reports its state, but notifies nobody. ~> Every attribute forces replacement. PostHog has no update endpoint for destinations, so changing a channel or a URL destroys the destination and creates a new one. There is a short window during the apply where the alert has no destination and would notify nobody if it fired. Each resource represents one user-visible destination, and its id is the destination's own id, the destinations[].id the logs alerts API returns. -> The id changes once, on the next refresh after upgrading to 1.0.32. Earlier releases tracked a destination by the hog functions PostHog built for it, so their id is the destination's hog_function_ids, sorted and joined by commas. PostHog now gives each destination an id of its own and stops building hog functions for new ones. The first refresh finds the destination by its old id and records the new one. Nothing is replaced, and the plan shows no changes. A destination PostHog has not given an id yet keeps the old form until it has one. Releases before 1.0.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"
