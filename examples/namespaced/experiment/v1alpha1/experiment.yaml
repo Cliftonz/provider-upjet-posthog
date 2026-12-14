@@ -6,6 +6,7 @@ metadata:
   annotations:
     meta.upbound.io/example-id: experiment/v1alpha1/experiment
 spec:
+  deletionPolicy: Orphan
   forProvider:
     key: example-pricing-page-test
     filters: |

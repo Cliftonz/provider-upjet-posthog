@@ -15,11 +15,11 @@ func TestProviderConfiguration(t *testing.T) {
 		wantErr     string
 	}{
 		"AllKeys": {
-			credentials: `{"api_key":"phx_k","host":"https://eu.posthog.com","organization_id":"@current","project_id":"12345"}`,
+			credentials: `{"api_key":"phx_k","host":"https://eu.posthog.com","organization_id":"00000000-0000-0000-0000-000000000000","project_id":"12345"}`,
 			want: terraform.ProviderConfiguration{
 				"api_key":         "phx_k",
 				"host":            "https://eu.posthog.com",
-				"organization_id": "@current",
+				"organization_id": "00000000-0000-0000-0000-000000000000",
 				"project_id":      "12345",
 			},
 		},
