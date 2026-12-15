@@ -1,0 +1,24 @@
+apiVersion: errortracking.posthog.m.clifton.quest/v1alpha1
+kind: AssignmentRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: errortracking/v1alpha1/assignmentrule
+  labels:
+    testing.upbound.io/example-name: billing
+  name: billing
+  namespace: crossplane-system
+spec:
+  forProvider:
+    assigneeRoleIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: posthog_role
+    filtersJson: |-
+      ${jsonencode({
+          type = "AND"
+          values = [{
+            type     = "event"
+            key      = "$exception_sources"
+            operator = "icontains"
+            value    = ["src/billing/"]
+          }]
+        })}

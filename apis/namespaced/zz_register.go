@@ -14,6 +14,7 @@ import (
 	v1alpha1analytics "github.com/Cliftonz/provider-upjet-posthog/apis/namespaced/analytics/v1alpha1"
 	v1alpha1cdp "github.com/Cliftonz/provider-upjet-posthog/apis/namespaced/cdp/v1alpha1"
 	v1alpha1dashboard "github.com/Cliftonz/provider-upjet-posthog/apis/namespaced/dashboard/v1alpha1"
+	v1alpha1errortracking "github.com/Cliftonz/provider-upjet-posthog/apis/namespaced/errortracking/v1alpha1"
 	v1alpha1experiment "github.com/Cliftonz/provider-upjet-posthog/apis/namespaced/experiment/v1alpha1"
 	v1alpha1featureflag "github.com/Cliftonz/provider-upjet-posthog/apis/namespaced/featureflag/v1alpha1"
 	v1alpha1logs "github.com/Cliftonz/provider-upjet-posthog/apis/namespaced/logs/v1alpha1"
@@ -32,6 +33,7 @@ func init() {
 		v1alpha1analytics.SchemeBuilder.AddToScheme,
 		v1alpha1cdp.SchemeBuilder.AddToScheme,
 		v1alpha1dashboard.SchemeBuilder.AddToScheme,
+		v1alpha1errortracking.SchemeBuilder.AddToScheme,
 		v1alpha1experiment.SchemeBuilder.AddToScheme,
 		v1alpha1featureflag.SchemeBuilder.AddToScheme,
 		v1alpha1logs.SchemeBuilder.AddToScheme,

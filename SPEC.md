@@ -80,6 +80,10 @@ One API group per PostHog product domain, named `<group>.posthog.m.clifton.quest
 | `posthog_warehouse_table` | `warehouse` | `Table` |
 | `posthog_logs_alert` | `logs` | `Alert` |
 | `posthog_logs_alert_destination` | `logs` | `AlertDestination` |
+| `posthog_error_tracking_assignment_rule` | `errortracking` | `AssignmentRule` |
+| `posthog_error_tracking_grouping_rule` | `errortracking` | `GroupingRule` |
+| `posthog_error_tracking_severity_rule` | `errortracking` | `SeverityRule` |
+| `posthog_error_tracking_suppression_rule` | `errortracking` | `SuppressionRule` |
 
 Every field holding the ID of another resource in this table (for example `project_id`, `role_id`, `insight_id`, logs `alert_id`) gets generated `*Ref` and `*Selector` fields.
 
@@ -126,7 +130,7 @@ Every resource has an explicit external name entry. The external name is the ups
 
 | Resources | State `id` | External name |
 |---|---|---|
-| action, alert, cohort, dashboard, early_access_feature, experiment, external_data_source, feature_flag, hog_function, insight, insight_variable, logs_alert, project, proxy_record, role, subscription, survey, warehouse_table | API ID | assigned by PostHog |
+| action, alert, cohort, dashboard, early_access_feature, error_tracking_assignment_rule, error_tracking_grouping_rule, error_tracking_severity_rule, error_tracking_suppression_rule, experiment, external_data_source, feature_flag, hog_function, insight, insight_variable, logs_alert, project, proxy_record, role, subscription, survey, warehouse_table | API ID | assigned by PostHog |
 | role_membership, organization_member | membership ID (organization_member resolves by `user_uuid`) | assigned by PostHog |
 | logs_alert_destination | the destination's own id (destinations[].id in the logs alerts API) | derived by upstream since v1.0.32 from the destination's own id, falling back to the sorted, comma-joined hog function IDs while PostHog has not assigned one |
 | dashboard_layout (singleton per dashboard) | dashboard ID | templated from `dashboard_id` |

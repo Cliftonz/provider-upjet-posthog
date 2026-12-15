@@ -19,6 +19,9 @@ var references = map[string]map[string]string{
 	"posthog_early_access_feature": {
 		"feature_flag_id": "posthog_feature_flag",
 	},
+	"posthog_error_tracking_assignment_rule": {
+		"assignee_role_id": "posthog_role",
+	},
 	"posthog_insight": {
 		"dashboard_ids": "posthog_dashboard",
 	},

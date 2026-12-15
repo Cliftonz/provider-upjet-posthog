@@ -1,0 +1,29 @@
+apiVersion: errortracking.posthog.m.clifton.quest/v1alpha1
+kind: GroupingRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: errortracking/v1alpha1/groupingrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    filtersJson: |-
+      ${jsonencode({
+          type = "AND"
+          values = [
+            {
+              type     = "event"
+              key      = "$exception_types"
+              operator = "exact"
+              value    = ["TimeoutError"]
+            },
+            {
+              type     = "event"
+              key      = "$exception_sources"
+              operator = "icontains"
+              value    = ["src/catalog/"]
+            }
+          ]
+        })}

@@ -21,6 +21,10 @@ import (
 	hogfunction "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/cdp/hogfunction"
 	dashboard "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/dashboard/dashboard"
 	layout "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/dashboard/layout"
+	assignmentrule "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/errortracking/assignmentrule"
+	groupingrule "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/errortracking/groupingrule"
+	severityrule "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/errortracking/severityrule"
+	suppressionrule "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/errortracking/suppressionrule"
 	experiment "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/experiment/experiment"
 	earlyaccessfeature "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/featureflag/earlyaccessfeature"
 	featureflag "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/featureflag/featureflag"
@@ -54,6 +58,10 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		hogfunction.Setup,
 		dashboard.Setup,
 		layout.Setup,
+		assignmentrule.Setup,
+		groupingrule.Setup,
+		severityrule.Setup,
+		suppressionrule.Setup,
 		experiment.Setup,
 		earlyaccessfeature.Setup,
 		featureflag.Setup,
@@ -93,6 +101,10 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		hogfunction.SetupGated,
 		dashboard.SetupGated,
 		layout.SetupGated,
+		assignmentrule.SetupGated,
+		groupingrule.SetupGated,
+		severityrule.SetupGated,
+		suppressionrule.SetupGated,
 		experiment.SetupGated,
 		earlyaccessfeature.SetupGated,
 		featureflag.SetupGated,
@@ -131,6 +143,10 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		hogfunction.SetupWebhookWithManager,
 		dashboard.SetupWebhookWithManager,
 		layout.SetupWebhookWithManager,
+		assignmentrule.SetupWebhookWithManager,
+		groupingrule.SetupWebhookWithManager,
+		severityrule.SetupWebhookWithManager,
+		suppressionrule.SetupWebhookWithManager,
 		experiment.SetupWebhookWithManager,
 		earlyaccessfeature.SetupWebhookWithManager,
 		featureflag.SetupWebhookWithManager,

@@ -1,0 +1,15 @@
+apiVersion: errortracking.posthog.m.clifton.quest/v1alpha1
+kind: GroupingRule
+metadata:
+  name: example-groupingrule
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: errortracking/v1alpha1/groupingrule
+    uptest.upbound.io/post-assert-hook: 'testhooks/groupingrule-api.sh'
+    uptest.upbound.io/post-delete-hook: 'testhooks/groupingrule-api.sh deleted || exit 1'
+spec:
+  forProvider:
+    filtersJson: '{"type":"AND","values":[{"type":"event","key":"$exception_types","operator":"exact","value":["TimeoutError"]},{"type":"event","key":"$exception_sources","operator":"icontains","value":["src/catalog/"]}]}'
+  providerConfigRef:
+    kind: ProviderConfig
+    name: default
