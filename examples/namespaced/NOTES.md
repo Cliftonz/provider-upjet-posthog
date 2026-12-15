@@ -42,6 +42,13 @@
 - Layout: its Dashboard and Insight are bundled in layout.yaml. The Insight attaches itself through dashboardIdsRefs, as the upstream posthog_dashboard_layout example does; without it the Insight keeps detaching itself from the dashboard the layout put it on.
 - Layout has no in-place updatable field uptest can assert (tiles is a list), so uptest skips its update step.
 
+## errortracking
+
+- AssignmentRule: it carries its own Role, assigned through assigneeRoleIdRef to a Role in the same file.
+- AssignmentRule and GroupingRule update through filtersJson, so their update-parameter is an escaped JSON string; they are the first examples to do so.
+- SuppressionRule: its filter is specific and the update changes samplingRate from 1 to 0.5, because a match-all suppression drops every exception in the project.
+- assigneeUserId has no reference because no kind owns user ids.
+
 ## experiment
 
 - Experiment references its flag with featureFlagKeyRef, which resolves the key from the FeatureFlag status; with a literal key PostHog created the flag first and the FeatureFlag then failed on a duplicate key.
