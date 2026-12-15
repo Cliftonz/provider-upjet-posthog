@@ -47,6 +47,7 @@
 - Experiment references its flag with featureFlagKeyRef, which resolves the key from the FeatureFlag status; with a literal key PostHog created the flag first and the FeatureFlag then failed on a duplicate key.
 - allowUnknownEvents is true because the harness ingests no events and PostHog otherwise rejects metrics on unseen events.
 - Experiment status is a single object (state: running).
+- The Experiment example's FeatureFlag omits Delete from managementPolicies: PostHog soft-deletes the flag when the experiment is deleted, and a second delete fails on the renamed key (see Known gaps).
 
 ## featureflag
 
@@ -66,6 +67,7 @@
 - uptest fills ${data.POSTHOG_TEST_USER_UUID} from the data source hack/e2e.sh writes.
 - organization/member.yaml updates level to admin; the org Member inside project/member.yaml carries the project example-id and is not updated, so the two never disagree on the shared membership.
 - ProxyRecord has no in-place updatable field, so uptest skips its update step.
+- State holding the current-organization alias in organizationId from a release before v1.0.31 is updated in place on the first reconcile; a resource outside the ProviderConfig organization fails instead of being recreated, so set its organizationId explicitly.
 
 ## project
 
@@ -96,14 +98,14 @@
 - Experiment holdoutId: needs a holdout, which no kind manages.
 - logs AlertDestination slackChannelId, slackChannelName and slackWorkspaceId: need a Slack integration.
 - project Member role: see project above.
-- project Settings eventsRetentionMonths: only organization admins may set it and a shorter period permanently deletes older events at PostHog's next monthly cleanup, so the example leaves it out (human ruling, 2026-12-13).
+- project Settings eventsRetentionMonths: only organization admins may set it and a shorter period permanently deletes older events at PostHog's next monthly cleanup, so the example leaves it out.
 - Survey archived, formContentJson, translationsJson, linkedFlagId, linkedInsightId and targetingFlagId: upstream documents no shape for formContentJson and translationsJson; the others were not added in this pass.
 - Survey targetingFlagFiltersJson: see Known gaps.
 - AccessControl organizationMember and resourceId: member-scoped and object-scoped rules; not added in this pass.
 
 ## Known gaps
 
-The provider builds on upstream v1.0.28 with no fork (2026-11-07), so four defects the fork fixed are back until upstream fixes them; the provider carries no workaround.
+Since v1.0.28 (2026-11-07) the provider builds on upstream with no fork, so four defects the fork fixed are back until upstream fixes them; the provider carries no workaround.
 
 - Survey targetingFlagFiltersJson: the survey is created with its targeting flag, but upstream stores that flag's id as targeting_flag_id, so the next update sends remove_targeting_flag and every later update fails with 400 "Targeting Feature Flag with this ID does not exist". The Survey example leaves the field out.
 - ExternalDataSource schemas: upstream keeps schemas an ordered list that requires replacement, and PostHog returns it sorted by name, so a spec in any other order shows a diff that requires replacement and the MR never becomes Synced.
