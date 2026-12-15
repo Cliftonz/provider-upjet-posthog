@@ -9,5 +9,4 @@ object() {
   get "projects/$POSTHOG_PROJECT_ID/error_tracking/grouping_rules/$(at id)/"
 }
 CREATED='.filters.values[1].value[0] == "src/catalog/"'
-UPDATED='.filters.values[1].value[0] == "src/catalog-v2/"'
 assert_api "$@"

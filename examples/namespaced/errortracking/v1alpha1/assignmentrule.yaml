@@ -20,9 +20,7 @@ metadata:
   annotations:
     meta.upbound.io/example-id: errortracking/v1alpha1/assignmentrule
     uptest.upbound.io/post-assert-hook: 'testhooks/assignmentrule-api.sh'
-    uptest.upbound.io/pre-delete-hook: 'testhooks/assignmentrule-api.sh updated || exit 1'
     uptest.upbound.io/post-delete-hook: 'testhooks/assignmentrule-api.sh deleted || exit 1'
-    uptest.upbound.io/update-parameter: '{"filtersJson":"{\"type\":\"AND\",\"values\":[{\"type\":\"event\",\"key\":\"$exception_sources\",\"operator\":\"icontains\",\"value\":[\"src/billing-v2/\"]}]}"}'
 spec:
   forProvider:
     assigneeRoleIdRef:

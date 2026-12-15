@@ -44,10 +44,9 @@
 
 ## errortracking
 
-- AssignmentRule: it carries its own Role, assigned through assigneeRoleIdRef to a Role in the same file.
-- AssignmentRule and GroupingRule update through filtersJson, so their update-parameter is an escaped JSON string; they are the first examples to do so.
-- SuppressionRule: its filter is specific and the update changes samplingRate from 1 to 0.5, because a match-all suppression drops every exception in the project.
-- assigneeUserId has no reference because no kind owns user ids.
+- AssignmentRule brings its own Role through assigneeRoleIdRef; reason: one uptest run per file.
+- AssignmentRule and GroupingRule update only through filtersJson, a JSON string that uptest's update assertion cannot grep (the embedded quotes and the $-prefixed PostHog property names break its shell command), so uptest skips their update step; their hooks assert the created filters.
+- SuppressionRule uses a specific filter and the update lowers samplingRate from 1 to 0.5; reason: a match-all suppression drops every exception in the project.
 
 ## experiment
 

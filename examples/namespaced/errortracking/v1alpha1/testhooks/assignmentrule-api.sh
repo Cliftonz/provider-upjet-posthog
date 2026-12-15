@@ -9,5 +9,4 @@ object() {
   get "projects/$POSTHOG_PROJECT_ID/error_tracking/assignment_rules/$(at id)/"
 }
 CREATED='.assignee.type == "role" and .filters.values[0].value[0] == "src/billing/"'
-UPDATED='.filters.values[0].value[0] == "src/billing-v2/"'
 assert_api "$@"
