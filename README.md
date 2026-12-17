@@ -15,7 +15,7 @@ kind: Provider
 metadata:
   name: provider-posthog
 spec:
-  package: xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.28
+  package: xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.1.5
 ```
 
 The same package is also published to GitHub Packages as
@@ -53,7 +53,7 @@ index, and a SLSA provenance attestation on the index and each platform
 image.
 
 ```sh
-IMG=xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.28
+IMG=xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.1.5
 ID='^https://github\.com/Cliftonz/provider-upjet-posthog/\.github/workflows/publish-provider-package\.yml@'
 ISSUER=https://token.actions.githubusercontent.com
 
