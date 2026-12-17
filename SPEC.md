@@ -276,6 +276,6 @@ Automation and agents never file issues, open PRs, comment, or react on reposito
 - Tracking order, blocking, `skip`, run states, daily detection, gates, acknowledgements, failure issues: section 9.
 - Version equals upstream, no out-of-band releases, first release v1.0.25 without backfill: section 10.
 - e2e scope, cases, self-hosted harness, Crossplane version, `ExternalDataSource` exclusion, singleton cleanup: section 11 and `docs/decisions.md`.
-- GitHub App, bootstrap, manual Marketplace onboarding, license, descriptive name, no PostHog logo, package icon, maintainer contact: section 12.
+- GitHub App, bootstrap, manual Marketplace onboarding, license, descriptive name, PostHog logomark as package icon, maintainer contact: section 12.
 - Manual upjet bumps, issue handling: section 13.
 - Upstream engagement rules: section 14.
