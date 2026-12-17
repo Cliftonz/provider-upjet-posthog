@@ -240,7 +240,7 @@ spec:
     version: ">=v2.0.0"
 ```
 
-The PostHog name is used descriptively only; no PostHog logo until PostHog grants permission. The package icon, chosen by the human, is `extensions/icons/icon.svg` (the 1000x1000 PNG `dadd-ai-1.png` embedded in a square SVG), appended to each pushed package as Upbound Marketplace extensions and shown at the top of `README.md`.
+The PostHog name is used descriptively; the package icon uses PostHog's official logomark, unmodified, by human ruling after reading PostHog's brand guidance. The package icon is `extensions/icons/icon.svg`, an unmodified copy of the square logomark `posthog-logomark-square.svg` from https://brand.posthog.com/logo, appended to each pushed package as Upbound Marketplace extensions and shown at the top of `README.md`.
 
 ## 13. Maintenance runbook
 
@@ -276,6 +276,6 @@ Automation and agents never file issues, open PRs, comment, or react on reposito
 - Tracking order, blocking, `skip`, run states, daily detection, gates, acknowledgements, failure issues: section 9.
 - Version equals upstream, no out-of-band releases, first release v1.0.25 without backfill: section 10.
 - e2e scope, cases, self-hosted harness, Crossplane version, `ExternalDataSource` exclusion, singleton cleanup: section 11 and `docs/decisions.md`.
-- GitHub App, bootstrap, manual Marketplace onboarding, license, descriptive name, no PostHog logo, package icon, maintainer contact: section 12.
+- GitHub App, bootstrap, manual Marketplace onboarding, license, descriptive name, PostHog logomark as package icon, maintainer contact: section 12.
 - Manual upjet bumps, issue handling: section 13.
 - Upstream engagement rules: section 14.
