@@ -17,6 +17,7 @@ esac"
   cd "$BATS_TEST_TMPDIR"
   printf 'module example.com/provider\n\ngo 1.27.0\n' > go.mod
   printf 'export TERRAFORM_PROVIDER_VERSION ?= 1.0.1\nexport TERRAFORM_PROVIDER_REF ?= v1.0.1\n' > Makefile
+  printf '  package: xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.1\nIMG=xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.1\n' > README.md
 }
 
 @test "sets the pins and keeps our go directive when upstream's is not higher" {
@@ -27,6 +28,7 @@ esac"
   [ "$(go mod edit -json | jq -r '.Require[0] | "\(.Path)@\(.Version)"')" = github.com/posthog/terraform-provider@v1.0.2 ]
   [ "$(go mod edit -json | jq -r .Replace)" = null ]
   [ "$(cat Makefile)" = "$(printf 'export TERRAFORM_PROVIDER_VERSION ?= 1.0.2\nexport TERRAFORM_PROVIDER_REF ?= v1.0.2')" ]
+  [ "$(cat README.md)" = "$(printf '  package: xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.2\nIMG=xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.2')" ]
   grep -qxF "go mod tidy" "$CALLS"
 }
 

@@ -22,4 +22,6 @@ sed -i \
   -e "s/^export TERRAFORM_PROVIDER_REF ?= .*/export TERRAFORM_PROVIDER_REF ?= v${version}/" \
   Makefile
 
+sed -i "s/provider-upjet-posthog:v[0-9.]*/provider-upjet-posthog:v${version}/" README.md
+
 go mod tidy
