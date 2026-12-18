@@ -15,8 +15,8 @@ import (
 
 type SurveyInitParameters struct {
 
-	// (String) JSON object describing survey appearance settings.
-	// JSON object describing survey appearance settings.
+	// you message to new surveys. Removing this attribute keeps the current appearance; changing it to jsonencode({}) on an existing survey clears it.
+	// JSON object describing survey appearance settings. If unset, the survey keeps the appearance it has in PostHog, which adds a default thank-you message to new surveys. Removing this attribute keeps the current appearance; changing it to `jsonencode({})` on an existing survey clears it.
 	AppearanceJSON *string `json:"appearanceJson,omitempty" tf:"appearance_json,omitempty"`
 
 	// (Boolean) Whether the survey is archived.
@@ -105,8 +105,8 @@ type SurveyInitParameters struct {
 	// JSON array describing the survey questions.
 	QuestionsJSON *string `json:"questionsJson,omitempty" tf:"questions_json,omitempty"`
 
-	// (String) JSON object describing daily response sampling limits.
-	// JSON object describing daily response sampling limits.
+	// (String) Daily response sampling limits, which PostHog calculates from the other response_sampling_* attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
+	// Daily response sampling limits, which PostHog calculates from the other `response_sampling_*` attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
 	ResponseSamplingDailyLimitsJSON *string `json:"responseSamplingDailyLimitsJson,omitempty" tf:"response_sampling_daily_limits_json,omitempty"`
 
 	// (Number) Response sampling interval value.
@@ -137,7 +137,7 @@ type SurveyInitParameters struct {
 	// RFC3339 start date for the survey.
 	StartDate *string `json:"startDate,omitempty" tf:"start_date,omitempty"`
 
-	// JSON object describing targeting flag filters.
+	// JSON object describing targeting flag filters. PostHog creates a feature flag from them; its ID is in `targeting_flag_json`, and `targeting_flag_id` stays unset. Removing this attribute, or setting it to `jsonencode({})`, deletes that flag unless you set `targeting_flag_id` instead.
 	TargetingFlagFiltersJSON *string `json:"targetingFlagFiltersJson,omitempty" tf:"targeting_flag_filters_json,omitempty"`
 
 	// (Number) Existing targeting feature flag ID to use for this survey. Remove this attribute to detach the targeting flag.
@@ -164,8 +164,8 @@ type SurveyInitParameters struct {
 
 type SurveyObservation struct {
 
-	// (String) JSON object describing survey appearance settings.
-	// JSON object describing survey appearance settings.
+	// you message to new surveys. Removing this attribute keeps the current appearance; changing it to jsonencode({}) on an existing survey clears it.
+	// JSON object describing survey appearance settings. If unset, the survey keeps the appearance it has in PostHog, which adds a default thank-you message to new surveys. Removing this attribute keeps the current appearance; changing it to `jsonencode({})` on an existing survey clears it.
 	AppearanceJSON *string `json:"appearanceJson,omitempty" tf:"appearance_json,omitempty"`
 
 	// (Boolean) Whether the survey is archived.
@@ -246,8 +246,8 @@ type SurveyObservation struct {
 	// JSON array describing the survey questions.
 	QuestionsJSON *string `json:"questionsJson,omitempty" tf:"questions_json,omitempty"`
 
-	// (String) JSON object describing daily response sampling limits.
-	// JSON object describing daily response sampling limits.
+	// (String) Daily response sampling limits, which PostHog calculates from the other response_sampling_* attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
+	// Daily response sampling limits, which PostHog calculates from the other `response_sampling_*` attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
 	ResponseSamplingDailyLimitsJSON *string `json:"responseSamplingDailyLimitsJson,omitempty" tf:"response_sampling_daily_limits_json,omitempty"`
 
 	// (Number) Response sampling interval value.
@@ -278,7 +278,7 @@ type SurveyObservation struct {
 	// RFC3339 start date for the survey.
 	StartDate *string `json:"startDate,omitempty" tf:"start_date,omitempty"`
 
-	// JSON object describing targeting flag filters.
+	// JSON object describing targeting flag filters. PostHog creates a feature flag from them; its ID is in `targeting_flag_json`, and `targeting_flag_id` stays unset. Removing this attribute, or setting it to `jsonencode({})`, deletes that flag unless you set `targeting_flag_id` instead.
 	TargetingFlagFiltersJSON *string `json:"targetingFlagFiltersJson,omitempty" tf:"targeting_flag_filters_json,omitempty"`
 
 	// (Number) Existing targeting feature flag ID to use for this survey. Remove this attribute to detach the targeting flag.
@@ -300,8 +300,8 @@ type SurveyObservation struct {
 
 type SurveyParameters struct {
 
-	// (String) JSON object describing survey appearance settings.
-	// JSON object describing survey appearance settings.
+	// you message to new surveys. Removing this attribute keeps the current appearance; changing it to jsonencode({}) on an existing survey clears it.
+	// JSON object describing survey appearance settings. If unset, the survey keeps the appearance it has in PostHog, which adds a default thank-you message to new surveys. Removing this attribute keeps the current appearance; changing it to `jsonencode({})` on an existing survey clears it.
 	// +kubebuilder:validation:Optional
 	AppearanceJSON *string `json:"appearanceJson,omitempty" tf:"appearance_json,omitempty"`
 
@@ -406,8 +406,8 @@ type SurveyParameters struct {
 	// +kubebuilder:validation:Optional
 	QuestionsJSON *string `json:"questionsJson,omitempty" tf:"questions_json,omitempty"`
 
-	// (String) JSON object describing daily response sampling limits.
-	// JSON object describing daily response sampling limits.
+	// (String) Daily response sampling limits, which PostHog calculates from the other response_sampling_* attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
+	// Daily response sampling limits, which PostHog calculates from the other `response_sampling_*` attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
 	// +kubebuilder:validation:Optional
 	ResponseSamplingDailyLimitsJSON *string `json:"responseSamplingDailyLimitsJson,omitempty" tf:"response_sampling_daily_limits_json,omitempty"`
 
@@ -446,7 +446,7 @@ type SurveyParameters struct {
 	// +kubebuilder:validation:Optional
 	StartDate *string `json:"startDate,omitempty" tf:"start_date,omitempty"`
 
-	// JSON object describing targeting flag filters.
+	// JSON object describing targeting flag filters. PostHog creates a feature flag from them; its ID is in `targeting_flag_json`, and `targeting_flag_id` stays unset. Removing this attribute, or setting it to `jsonencode({})`, deletes that flag unless you set `targeting_flag_id` instead.
 	// +kubebuilder:validation:Optional
 	TargetingFlagFiltersJSON *string `json:"targetingFlagFiltersJson,omitempty" tf:"targeting_flag_filters_json,omitempty"`
 

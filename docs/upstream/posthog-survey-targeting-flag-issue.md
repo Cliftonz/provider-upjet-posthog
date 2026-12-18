@@ -1,4 +1,4 @@
-> Draft, not filed. Target: PostHog/terraform-provider-posthog. Duplicate check on 2026-11-09: open and closed issues and PRs searched for "survey", "targeting flag", "targeting_flag", and "remove_targeting_flag"; no match (closest: #145 and PR #196, both about question ids in `questions_json`). Still present in v1.0.28 (`pkg/resource/survey.go`, `mapSurveyRelationshipFields`) and on main at dad670b. The repo has no CONTRIBUTING.md, issue templates, or SECURITY.md.
+> Fixed upstream in v1.1.8; never filed.
 
 **Title:** posthog_survey: the first update after creating with targeting_flag_filters_json removes the targeting flag
 
