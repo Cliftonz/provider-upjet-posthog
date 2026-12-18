@@ -432,6 +432,84 @@ resources:
 
               # If project_id is configured at the provider level, you can omit it:
               terraform import posthog_early_access_feature.example 01900000-0000-7000-8000-000000000000
+    posthog_endpoint:
+        subCategory: ""
+        description: Manage PostHog endpoints. An endpoint turns a HogQL or insight query into a named, versioned API route that callers run with POST /api/projects/{project_id}/endpoints/{name}/run/. Changing the query creates a new version, and the endpoint serves the latest one.
+        name: posthog_endpoint
+        title: posthog_endpoint Resource - posthog
+        examples:
+            - name: daily_signups
+              manifest: |-
+                {
+                  "description": "Signups per day over the last 30 days",
+                  "name": "daily-signups",
+                  "query_json": "${jsonencode({\n    kind  = \"HogQLQuery\"\n    query = \"SELECT toDate(timestamp) AS day, count() AS signups FROM events WHERE event = 'user signed up' AND timestamp \u003e= now() - INTERVAL 30 DAY GROUP BY day ORDER BY day\"\n  })}"
+                }
+              dependencies:
+                posthog_insight_variable.event_name: |-
+                    {
+                      "default_value_json": "${jsonencode(\"$pageview\")}",
+                      "name": "Event name",
+                      "type": "String"
+                    }
+            - name: event_count
+              manifest: |-
+                {
+                  "data_freshness_seconds": 3600,
+                  "name": "event-count",
+                  "query_json": "${jsonencode({\n    kind  = \"HogQLQuery\"\n    query = \"SELECT count() AS total FROM events WHERE event = {variables.${posthog_insight_variable.event_name.code_name}} AND timestamp \u003e= now() - INTERVAL 7 DAY\"\n    variables = {\n      (posthog_insight_variable.event_name.id) = {\n        variableId = posthog_insight_variable.event_name.id\n        code_name  = posthog_insight_variable.event_name.code_name\n      }\n    }\n  })}",
+                  "tags": [
+                    "public-api"
+                  ]
+                }
+              dependencies:
+                posthog_insight_variable.event_name: |-
+                    {
+                      "default_value_json": "${jsonencode(\"$pageview\")}",
+                      "name": "Event name",
+                      "type": "String"
+                    }
+            - name: weekly_active_users
+              manifest: |-
+                {
+                  "data_freshness_seconds": 21600,
+                  "is_materialized": true,
+                  "name": "weekly-active-users",
+                  "query_json": "${jsonencode({\n    kind  = \"HogQLQuery\"\n    query = \"SELECT count(DISTINCT person_id) AS users FROM events WHERE timestamp \u003e= now() - INTERVAL 7 DAY\"\n  })}"
+                }
+              dependencies:
+                posthog_insight_variable.event_name: |-
+                    {
+                      "default_value_json": "${jsonencode(\"$pageview\")}",
+                      "name": "Event name",
+                      "type": "String"
+                    }
+        argumentDocs:
+            bucket_overrides: (Map of String) Bucket function per column for materialized range variables, for example { timestamp = "hour" }. Requires is_materialized = true. PostHog checks the bucket names.
+            created_at: (String) Timestamp when the endpoint was created.
+            current_version: (Number) Latest version number. It goes up by one each time query_json changes.
+            data_freshness_seconds: (Number) How fresh the results must be, in seconds. It sets the cache duration, and the sync interval when the endpoint is materialized. One of 900, 1800, 3600, 21600, 43200, 86400 or 604800. PostHog defaults to 86400. An organization's plan can set a minimum for materialized endpoints.
+            description: (String) Description of what the endpoint returns.
+            id: (String) The endpoint name. PostHog addresses endpoints by name, so the id and name are the same.
+            is_active: (Boolean) Whether callers can run the endpoint. Defaults to true. Deactivating an endpoint turns off its materialization.
+            is_materialized: (Boolean) Whether PostHog precomputes the results on a schedule set by data_freshness_seconds. Defaults to false. This reports whether materialization is turned on, not whether the first run has finished. Only active endpoints whose query PostHog can materialize accept true.
+            name: (String) URL-safe name, unique in the project. It must start with a letter and hold only letters, digits, hyphens and underscores, up to 128 characters. The name is part of the run URL and PostHog cannot rename an endpoint, so changing it replaces the endpoint.
+            optional_breakdown_properties: (Set of String) Breakdown properties a caller may leave out of a run, for insight queries with a breakdownFilter. A run without one returns data aggregated across all its values. By default every breakdown is required.
+            project_id: (String) Project ID (environment) for this resource. Overrides the provider-level project_id.
+            query_json: '(String) JSON-encoded query the endpoint runs, for example a HogQLQuery or a TrendsQuery. Changing it creates a new version in place. A HogQL query references a SQL variable as {variables.code_name}. PostHog looks the variable up by code name and fills in variables itself, so the variable must exist first. Declaring it under variables, keyed by the posthog_insight_variable id with variableId and code_name, also makes Terraform create the variable before the endpoint. The values and other fields PostHog adds to the stored query do not show as drift. Callers pass variable values by code name when they run the endpoint: {"variables": {"code_name": "value"}}.'
+            run_url: (String) Absolute URL that runs the endpoint.
+            tags: (Set of String) Tags on the endpoint.
+        importStatements:
+            - |-
+              # Import using: project_id/endpoint_name
+              terraform import posthog_endpoint.example 12345/daily-signups
+
+              # If project_id is configured at the provider level, you can omit it:
+              terraform import posthog_endpoint.example daily-signups
+
+              # The first plan after an import can show an in-place update of query_json,
+              # because PostHog stores defaults and variables that the configuration leaves
+              # out. Applying it does not change the endpoint or create a new version.
     posthog_error_tracking_assignment_rule:
         subCategory: ""
         description: Automatically assign matching Error Tracking issues to a user or role. Lower order keys run first, and the first matching rule wins.

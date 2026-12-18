@@ -16,6 +16,9 @@ func (tr *Alert) Hub() {}
 func (tr *Cohort) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *Endpoint) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Insight) Hub() {}
 
 // Hub marks this type as a conversion hub.

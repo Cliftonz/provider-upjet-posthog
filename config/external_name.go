@@ -10,6 +10,7 @@ var (
 	numericID   = ujconfig.FrameworkResourceWithComputedIdentifier("id", "0")
 	uuidID      = ujconfig.FrameworkResourceWithComputedIdentifier("id", zeroUUID)
 	compositeID = ujconfig.FrameworkResourceWithComputedIdentifier("id", "0/placeholder")
+	nameID      = ujconfig.FrameworkResourceWithComputedIdentifier("id", "0")
 )
 
 type resource struct {
@@ -34,6 +35,7 @@ var resources = map[string]resource{
 	"posthog_insight_variable":                {"analytics", "InsightVariable", uuidID},
 	"posthog_alert":                           {"analytics", "Alert", uuidID},
 	"posthog_subscription":                    {"analytics", "Subscription", numericID},
+	"posthog_endpoint":                        {"analytics", "Endpoint", nameID},
 	"posthog_dashboard":                       {"dashboard", "Dashboard", numericID},
 	"posthog_dashboard_layout":                {"dashboard", "Layout", numericID},
 	"posthog_feature_flag":                    {"featureflag", "FeatureFlag", numericID},

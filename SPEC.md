@@ -69,6 +69,7 @@ One API group per PostHog product domain, named `<group>.posthog.m.clifton.quest
 | `posthog_insight_variable` | `analytics` | `InsightVariable` |
 | `posthog_alert` | `analytics` | `Alert` |
 | `posthog_subscription` | `analytics` | `Subscription` |
+| `posthog_endpoint` | `analytics` | `Endpoint` |
 | `posthog_dashboard` | `dashboard` | `Dashboard` |
 | `posthog_dashboard_layout` | `dashboard` | `Layout` |
 | `posthog_feature_flag` | `featureflag` | `FeatureFlag` |
@@ -132,6 +133,7 @@ Every resource has an explicit external name entry. The external name is the ups
 | Resources | State `id` | External name |
 |---|---|---|
 | action, alert, cohort, dashboard, early_access_feature, error_tracking_assignment_rule, error_tracking_grouping_rule, error_tracking_issue_tag_rule, error_tracking_severity_rule, error_tracking_suppression_rule, experiment, external_data_source, feature_flag, hog_function, insight, insight_variable, logs_alert, project, proxy_record, role, subscription, survey, warehouse_table | API ID | assigned by PostHog |
+| endpoint | the endpoint name | the name, assigned by the user (RequiresReplace) |
 | role_membership, organization_member | membership ID (organization_member resolves by `user_uuid`) | assigned by PostHog |
 | logs_alert_destination | the destination's own id (destinations[].id in the logs alerts API) | derived by upstream since v1.0.32 from the destination's own id, falling back to the sorted, comma-joined hog function IDs while PostHog has not assigned one |
 | dashboard_layout (singleton per dashboard) | dashboard ID | templated from `dashboard_id` |

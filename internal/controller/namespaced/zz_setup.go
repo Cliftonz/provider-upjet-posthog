@@ -15,6 +15,7 @@ import (
 	action "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/analytics/action"
 	alert "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/analytics/alert"
 	cohort "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/analytics/cohort"
+	endpoint "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/analytics/endpoint"
 	insight "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/analytics/insight"
 	insightvariable "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/analytics/insightvariable"
 	subscription "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/analytics/subscription"
@@ -53,6 +54,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		action.Setup,
 		alert.Setup,
 		cohort.Setup,
+		endpoint.Setup,
 		insight.Setup,
 		insightvariable.Setup,
 		subscription.Setup,
@@ -97,6 +99,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		action.SetupGated,
 		alert.SetupGated,
 		cohort.SetupGated,
+		endpoint.SetupGated,
 		insight.SetupGated,
 		insightvariable.SetupGated,
 		subscription.SetupGated,
@@ -140,6 +143,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		action.SetupWebhookWithManager,
 		alert.SetupWebhookWithManager,
 		cohort.SetupWebhookWithManager,
+		endpoint.SetupWebhookWithManager,
 		insight.SetupWebhookWithManager,
 		insightvariable.SetupWebhookWithManager,
 		subscription.SetupWebhookWithManager,
