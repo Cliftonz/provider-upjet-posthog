@@ -1,0 +1,23 @@
+apiVersion: errortracking.posthog.m.clifton.quest/v1alpha1
+kind: IssueTagRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: errortracking/v1alpha1/issuetagrule
+  labels:
+    testing.upbound.io/example-name: catalog
+  name: catalog
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Errors from the catalog code.
+    filtersJson: |-
+      ${jsonencode({
+          type = "AND"
+          values = [{
+            type     = "event"
+            key      = "$exception_sources"
+            operator = "icontains"
+            value    = ["src/catalog/"]
+          }]
+        })}
+    label: Catalog

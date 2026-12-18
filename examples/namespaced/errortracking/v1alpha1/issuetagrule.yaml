@@ -1,0 +1,15 @@
+apiVersion: errortracking.posthog.m.clifton.quest/v1alpha1
+kind: IssueTagRule
+metadata:
+  name: example-issuetagrule
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: errortracking/v1alpha1/issuetagrule
+    upjet.upbound.io/manual-intervention: "requires the error tracking tag rules API, which self-hosted PostHog lacks"
+spec:
+  forProvider:
+    label: Catalog
+    filtersJson: '{"type":"AND","values":[{"type":"event","key":"$exception_sources","operator":"icontains","value":["src/catalog/"]}]}'
+  providerConfigRef:
+    kind: ProviderConfig
+    name: default

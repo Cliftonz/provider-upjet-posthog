@@ -478,6 +478,29 @@ resources:
 
               # Omit the project ID if the provider has a default project.
               terraform import posthog_error_tracking_grouping_rule.example 01900000-0000-7000-8000-000000000000
+    posthog_error_tracking_issue_tag_rule:
+        subCategory: ""
+        description: Apply a tag to matching Error Tracking issues. Issue tags must be available for this project. Changing which properties the filters read removes tags applied by the old rule. Destroying the rule removes the tags it applied.
+        name: posthog_error_tracking_issue_tag_rule
+        title: posthog_error_tracking_issue_tag_rule Resource - posthog
+        examples:
+            - name: catalog
+              manifest: |-
+                {
+                  "description": "Errors from the catalog code.",
+                  "filters_json": "${jsonencode({\n    type = \"AND\"\n    values = [{\n      type     = \"event\"\n      key      = \"$exception_sources\"\n      operator = \"icontains\"\n      value    = [\"src/catalog/\"]\n    }]\n  })}",
+                  "label": "Catalog"
+                }
+        argumentDocs:
+            description: (String) Description shown with the tag. Defaults to an empty string.
+            filters_json: (String) Property-group filters that select which issues get the tag. Provide at least one event property filter. Groups can be nested one level deep.
+            id: (String) Rule ID (UUID).
+            key: (String) Tag key assigned by PostHog. It changes when the rule starts reading a different set of properties.
+            label: (String) Display name of the tag.
+            order_key: (Number) Current evaluation order. Change the order in PostHog.
+            project_id: (String) Project ID (environment) for this resource. Overrides the provider-level project_id.
+        importStatements:
+            - terraform import posthog_error_tracking_issue_tag_rule.catalog 12345/01900000-0000-7000-8000-000000000000
     posthog_error_tracking_severity_rule:
         subCategory: ""
         description: Assign a severity to newly created Error Tracking issues. Lower order keys run first, and the first matching rule wins.

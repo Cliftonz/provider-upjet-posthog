@@ -26,6 +26,15 @@ func (l *GroupingRuleList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this IssueTagRuleList.
+func (l *IssueTagRuleList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this SeverityRuleList.
 func (l *SeverityRuleList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
