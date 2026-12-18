@@ -1,0 +1,35 @@
+apiVersion: analytics.posthog.m.clifton.quest/v1alpha1
+kind: Endpoint
+metadata:
+  annotations:
+    meta.upbound.io/example-id: analytics/v1alpha1/endpoint
+  labels:
+    testing.upbound.io/example-name: daily_signups
+  name: daily-signups
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Signups per day over the last 30 days
+    name: daily-signups
+    queryJson: |-
+      ${jsonencode({
+          kind  = "HogQLQuery"
+          query = "SELECT toDate(timestamp) AS day, count() AS signups FROM events WHERE event = 'user signed up' AND timestamp >= now() - INTERVAL 30 DAY GROUP BY day ORDER BY day"
+        })}
+
+---
+
+apiVersion: analytics.posthog.m.clifton.quest/v1alpha1
+kind: InsightVariable
+metadata:
+  annotations:
+    meta.upbound.io/example-id: analytics/v1alpha1/endpoint
+  labels:
+    testing.upbound.io/example-name: event_name
+  name: event-name
+  namespace: crossplane-system
+spec:
+  forProvider:
+    defaultValueJson: ${jsonencode("$pageview")}
+    name: Event name
+    type: String
