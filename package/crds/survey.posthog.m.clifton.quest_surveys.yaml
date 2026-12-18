@@ -61,8 +61,8 @@ spec:
                 properties:
                   appearanceJson:
                     description: |-
-                      (String) JSON object describing survey appearance settings.
-                      JSON object describing survey appearance settings.
+                      you message to new surveys. Removing this attribute keeps the current appearance; changing it to jsonencode({}) on an existing survey clears it.
+                      JSON object describing survey appearance settings. If unset, the survey keeps the appearance it has in PostHog, which adds a default thank-you message to new surveys. Removing this attribute keeps the current appearance; changing it to `jsonencode({})` on an existing survey clears it.
                     type: string
                   archived:
                     description: |-
@@ -381,8 +381,8 @@ spec:
                     type: string
                   responseSamplingDailyLimitsJson:
                     description: |-
-                      (String) JSON object describing daily response sampling limits.
-                      JSON object describing daily response sampling limits.
+                      (String) Daily response sampling limits, which PostHog calculates from the other response_sampling_* attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
+                      Daily response sampling limits, which PostHog calculates from the other `response_sampling_*` attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
                     type: string
                   responseSamplingInterval:
                     description: |-
@@ -420,7 +420,11 @@ spec:
                       RFC3339 start date for the survey.
                     type: string
                   targetingFlagFiltersJson:
-                    description: JSON object describing targeting flag filters.
+                    description: JSON object describing targeting flag filters. PostHog
+                      creates a feature flag from them; its ID is in `targeting_flag_json`,
+                      and `targeting_flag_id` stays unset. Removing this attribute,
+                      or setting it to `jsonencode({})`, deletes that flag unless
+                      you set `targeting_flag_id` instead.
                     type: string
                   targetingFlagId:
                     description: |-
@@ -535,8 +539,8 @@ spec:
                 properties:
                   appearanceJson:
                     description: |-
-                      (String) JSON object describing survey appearance settings.
-                      JSON object describing survey appearance settings.
+                      you message to new surveys. Removing this attribute keeps the current appearance; changing it to jsonencode({}) on an existing survey clears it.
+                      JSON object describing survey appearance settings. If unset, the survey keeps the appearance it has in PostHog, which adds a default thank-you message to new surveys. Removing this attribute keeps the current appearance; changing it to `jsonencode({})` on an existing survey clears it.
                     type: string
                   archived:
                     description: |-
@@ -855,8 +859,8 @@ spec:
                     type: string
                   responseSamplingDailyLimitsJson:
                     description: |-
-                      (String) JSON object describing daily response sampling limits.
-                      JSON object describing daily response sampling limits.
+                      (String) Daily response sampling limits, which PostHog calculates from the other response_sampling_* attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
+                      Daily response sampling limits, which PostHog calculates from the other `response_sampling_*` attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
                     type: string
                   responseSamplingInterval:
                     description: |-
@@ -894,7 +898,11 @@ spec:
                       RFC3339 start date for the survey.
                     type: string
                   targetingFlagFiltersJson:
-                    description: JSON object describing targeting flag filters.
+                    description: JSON object describing targeting flag filters. PostHog
+                      creates a feature flag from them; its ID is in `targeting_flag_json`,
+                      and `targeting_flag_id` stays unset. Removing this attribute,
+                      or setting it to `jsonencode({})`, deletes that flag unless
+                      you set `targeting_flag_id` instead.
                     type: string
                   targetingFlagId:
                     description: |-
@@ -1072,8 +1080,8 @@ spec:
                 properties:
                   appearanceJson:
                     description: |-
-                      (String) JSON object describing survey appearance settings.
-                      JSON object describing survey appearance settings.
+                      you message to new surveys. Removing this attribute keeps the current appearance; changing it to jsonencode({}) on an existing survey clears it.
+                      JSON object describing survey appearance settings. If unset, the survey keeps the appearance it has in PostHog, which adds a default thank-you message to new surveys. Removing this attribute keeps the current appearance; changing it to `jsonencode({})` on an existing survey clears it.
                     type: string
                   archived:
                     description: |-
@@ -1173,8 +1181,8 @@ spec:
                     type: string
                   responseSamplingDailyLimitsJson:
                     description: |-
-                      (String) JSON object describing daily response sampling limits.
-                      JSON object describing daily response sampling limits.
+                      (String) Daily response sampling limits, which PostHog calculates from the other response_sampling_* attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
+                      Daily response sampling limits, which PostHog calculates from the other `response_sampling_*` attributes as a JSON string. Leave this unset: PostHog ignores any other value, so the apply fails.
                     type: string
                   responseSamplingInterval:
                     description: |-
@@ -1212,7 +1220,11 @@ spec:
                       RFC3339 start date for the survey.
                     type: string
                   targetingFlagFiltersJson:
-                    description: JSON object describing targeting flag filters.
+                    description: JSON object describing targeting flag filters. PostHog
+                      creates a feature flag from them; its ID is in `targeting_flag_json`,
+                      and `targeting_flag_id` stays unset. Removing this attribute,
+                      or setting it to `jsonencode({})`, deletes that flag unless
+                      you set `targeting_flag_id` instead.
                     type: string
                   targetingFlagId:
                     description: |-

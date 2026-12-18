@@ -87,6 +87,8 @@
 ## survey
 
 - Survey example omits linkedFlagIdRef to stay minimal.
+- Upstream v1.1.7 and v1.1.8 fix four survey shapes whose apply returned a different state than the configuration (an unset appearanceJson; a removed conditionsJson, translationsJson or formContentJson; targetingFlagFiltersJson; response sampling without daily limits); a Survey that stayed unready or kept updating under v1.1.6 or earlier reconciles cleanly after upgrading.
+- PostHog computes responseSamplingDailyLimitsJson from the other response sampling fields, so the provider does not late-initialize it into the spec; leave it unset. A Survey reconciled under v1.1.7 or earlier may already hold a late-initialized value; remove it from spec.forProvider after upgrading; find affected Surveys with `kubectl get surveys.survey.posthog.m.clifton.quest -A -o jsonpath='{range .items[?(@.spec.forProvider.responseSamplingDailyLimitsJson)]}{.metadata.namespace}/{.metadata.name}{"\n"}{end}'`.
 
 ## warehouse
 
@@ -107,14 +109,12 @@
 - project Member role: see project above.
 - project Settings eventsRetentionMonths: only organization admins may set it and a shorter period permanently deletes older events at PostHog's next monthly cleanup, so the example leaves it out.
 - Survey archived, formContentJson, translationsJson, linkedFlagId, linkedInsightId and targetingFlagId: upstream documents no shape for formContentJson and translationsJson; the others were not added in this pass.
-- Survey targetingFlagFiltersJson: see Known gaps.
 - AccessControl organizationMember and resourceId: member-scoped and object-scoped rules; not added in this pass.
 
 ## Known gaps
 
-Since v1.0.28 (2026-11-07) the provider builds on upstream with no fork, so four defects the fork fixed are back until upstream fixes them; the provider carries no workaround.
+Since v1.0.28 (2026-11-07) the provider builds on upstream with no fork, so three defects the fork fixed are back until upstream fixes them; the provider carries no workaround.
 
-- Survey targetingFlagFiltersJson: the survey is created with its targeting flag, but upstream stores that flag's id as targeting_flag_id, so the next update sends remove_targeting_flag and every later update fails with 400 "Targeting Feature Flag with this ID does not exist". The Survey example leaves the field out.
 - ExternalDataSource schemas: upstream keeps schemas an ordered list that requires replacement, and PostHog returns it sorted by name, so a spec in any other order shows a diff that requires replacement and the MR never becomes Synced.
 - Project delete: a repeat delete while PostHog is still purging the project gets 400 "This project is already being deleted." and the reconcile logs an error until the purge finishes.
 - FeatureFlag delete: a repeat delete of a soft-deleted flag sends its renamed key `<key>:deleted:<id>` and PostHog answers 400 invalid_key, leaving the MR on its finalizer.

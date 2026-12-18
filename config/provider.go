@@ -33,6 +33,7 @@ func GetProvider() *ujconfig.Provider {
 		}))
 
 	configureReferences(pc)
+	pc.Resources["posthog_survey"].LateInitializer.IgnoredFields = []string{"response_sampling_daily_limits_json"}
 	pc.ConfigureResources()
 	return pc
 }
