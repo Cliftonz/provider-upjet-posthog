@@ -84,6 +84,7 @@ One API group per PostHog product domain, named `<group>.posthog.m.clifton.quest
 | `posthog_error_tracking_grouping_rule` | `errortracking` | `GroupingRule` |
 | `posthog_error_tracking_severity_rule` | `errortracking` | `SeverityRule` |
 | `posthog_error_tracking_suppression_rule` | `errortracking` | `SuppressionRule` |
+| `posthog_error_tracking_issue_tag_rule` | `errortracking` | `IssueTagRule` |
 
 Every field holding the ID of another resource in this table (for example `project_id`, `role_id`, `insight_id`, logs `alert_id`) gets generated `*Ref` and `*Selector` fields.
 
@@ -130,7 +131,7 @@ Every resource has an explicit external name entry. The external name is the ups
 
 | Resources | State `id` | External name |
 |---|---|---|
-| action, alert, cohort, dashboard, early_access_feature, error_tracking_assignment_rule, error_tracking_grouping_rule, error_tracking_severity_rule, error_tracking_suppression_rule, experiment, external_data_source, feature_flag, hog_function, insight, insight_variable, logs_alert, project, proxy_record, role, subscription, survey, warehouse_table | API ID | assigned by PostHog |
+| action, alert, cohort, dashboard, early_access_feature, error_tracking_assignment_rule, error_tracking_grouping_rule, error_tracking_issue_tag_rule, error_tracking_severity_rule, error_tracking_suppression_rule, experiment, external_data_source, feature_flag, hog_function, insight, insight_variable, logs_alert, project, proxy_record, role, subscription, survey, warehouse_table | API ID | assigned by PostHog |
 | role_membership, organization_member | membership ID (organization_member resolves by `user_uuid`) | assigned by PostHog |
 | logs_alert_destination | the destination's own id (destinations[].id in the logs alerts API) | derived by upstream since v1.0.32 from the destination's own id, falling back to the sorted, comma-joined hog function IDs while PostHog has not assigned one |
 | dashboard_layout (singleton per dashboard) | dashboard ID | templated from `dashboard_id` |
@@ -196,7 +197,7 @@ Our version equals the upstream version it embeds; the same string is the git ta
 | Generation | diff check | Generated code, CRDs, examples |
 | Unit | `go test` | `internal/clients` credential mapping, including the malformed JSON and missing `api_key` conditions; external name functions |
 | Manifest validation | kind, server-side dry-run | Every example in `examples/namespaced` |
-| End to end | uptest on kind | Every kind except `Table`, against self-hosted PostHog |
+| End to end | uptest on kind | Every kind except `Table` and `IssueTagRule`, against self-hosted PostHog |
 
 Every check, its command, where it runs automatically, and its duration are listed in [docs/testing.md](docs/testing.md).
 
@@ -240,7 +241,7 @@ spec:
     version: ">=v2.0.0"
 ```
 
-The PostHog name is used descriptively; the package icon uses PostHog's official logomark, unmodified, by human ruling after reading PostHog's brand guidance. The package icon is `extensions/icons/icon.svg`, an unmodified copy of the square logomark `posthog-logomark-square.svg` from https://brand.posthog.com/logo, appended to each pushed package as Upbound Marketplace extensions and shown at the top of `README.md`.
+The PostHog name is used descriptively; the package icon `extensions/icons/icon.svg` is an unmodified copy of PostHog's square logomark `posthog-logomark-square.svg` from https://brand.posthog.com/logo, appended to each pushed package as Upbound Marketplace extensions and shown at the top of `README.md`.
 
 ## 13. Maintenance runbook
 

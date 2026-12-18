@@ -13,6 +13,9 @@ func (tr *AssignmentRule) Hub() {}
 func (tr *GroupingRule) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *IssueTagRule) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *SeverityRule) Hub() {}
 
 // Hub marks this type as a conversion hub.

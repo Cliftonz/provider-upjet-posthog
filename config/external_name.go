@@ -49,6 +49,7 @@ var resources = map[string]resource{
 	"posthog_error_tracking_grouping_rule":    {"errortracking", "GroupingRule", uuidID},
 	"posthog_error_tracking_severity_rule":    {"errortracking", "SeverityRule", uuidID},
 	"posthog_error_tracking_suppression_rule": {"errortracking", "SuppressionRule", uuidID},
+	"posthog_error_tracking_issue_tag_rule":   {"errortracking", "IssueTagRule", uuidID},
 }
 
 func configureResource(r *ujconfig.Resource) {

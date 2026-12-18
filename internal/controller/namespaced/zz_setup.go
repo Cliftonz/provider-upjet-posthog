@@ -23,6 +23,7 @@ import (
 	layout "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/dashboard/layout"
 	assignmentrule "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/errortracking/assignmentrule"
 	groupingrule "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/errortracking/groupingrule"
+	issuetagrule "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/errortracking/issuetagrule"
 	severityrule "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/errortracking/severityrule"
 	suppressionrule "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/errortracking/suppressionrule"
 	experiment "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/experiment/experiment"
@@ -60,6 +61,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		layout.Setup,
 		assignmentrule.Setup,
 		groupingrule.Setup,
+		issuetagrule.Setup,
 		severityrule.Setup,
 		suppressionrule.Setup,
 		experiment.Setup,
@@ -103,6 +105,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		layout.SetupGated,
 		assignmentrule.SetupGated,
 		groupingrule.SetupGated,
+		issuetagrule.SetupGated,
 		severityrule.SetupGated,
 		suppressionrule.SetupGated,
 		experiment.SetupGated,
@@ -145,6 +148,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		layout.SetupWebhookWithManager,
 		assignmentrule.SetupWebhookWithManager,
 		groupingrule.SetupWebhookWithManager,
+		issuetagrule.SetupWebhookWithManager,
 		severityrule.SetupWebhookWithManager,
 		suppressionrule.SetupWebhookWithManager,
 		experiment.SetupWebhookWithManager,
