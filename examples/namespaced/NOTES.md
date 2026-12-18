@@ -47,7 +47,7 @@
 - AssignmentRule brings its own Role through assigneeRoleIdRef; reason: one uptest run per file.
 - AssignmentRule and GroupingRule update only through filtersJson, a JSON string that uptest's update assertion cannot grep (the embedded quotes and the $-prefixed PostHog property names break its shell command), so uptest skips their update step; their hooks assert the created filters.
 - SuppressionRule uses a specific filter and the update lowers samplingRate from 1 to 0.5; reason: a match-all suppression drops every exception in the project.
-- IssueTagRule is excluded from e2e via upjet.upbound.io/manual-intervention: the harness PostHog image lacks the error tracking tag rules API.
+- IssueTagRule is excluded from e2e via upjet.upbound.io/manual-intervention: the harness PostHog image lacks the error tracking tag rules API, and PostHog gates it behind a cloud flag that fails closed on self-hosted.
 
 ## experiment
 
