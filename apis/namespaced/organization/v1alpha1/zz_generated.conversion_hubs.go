@@ -11,3 +11,6 @@ func (tr *Member) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *ProxyRecord) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *WorkloadTrustPolicy) Hub() {}

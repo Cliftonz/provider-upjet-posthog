@@ -1,0 +1,15 @@
+apiVersion: organization.posthog.m.clifton.quest/v1alpha1
+kind: WorkloadTrustPolicy
+metadata:
+  name: example-workloadtrustpolicy
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/workloadtrustpolicy
+    upjet.upbound.io/manual-intervention: "import-only upstream; the harness PostHog image lacks the workload trust policies API"
+    crossplane.io/external-name: 00000000-0000-0000-0000-000000000000
+spec:
+  managementPolicies: ["Observe"]
+  forProvider: {}
+  providerConfigRef:
+    kind: ProviderConfig
+    name: default

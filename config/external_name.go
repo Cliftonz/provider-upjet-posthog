@@ -26,6 +26,7 @@ var resources = map[string]resource{
 	"posthog_project_member":                  {"project", "Member", compositeID},
 	"posthog_organization_member":             {"organization", "Member", uuidID},
 	"posthog_proxy_record":                    {"organization", "ProxyRecord", uuidID},
+	"posthog_workload_trust_policy":           {"organization", "WorkloadTrustPolicy", uuidID},
 	"posthog_role":                            {"access", "Role", uuidID},
 	"posthog_role_membership":                 {"access", "RoleMembership", uuidID},
 	"posthog_access_control":                  {"access", "AccessControl", compositeID},
