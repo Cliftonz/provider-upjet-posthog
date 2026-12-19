@@ -77,7 +77,7 @@
 - organization/member.yaml updates level to admin; the org Member inside project/member.yaml carries the project example-id and is not updated, so the two never disagree on the shared membership.
 - ProxyRecord has no in-place updatable field, so uptest skips its update step.
 - State holding the current-organization alias in organizationId from a release before v1.0.31 is updated in place on the first reconcile; a resource outside the ProviderConfig organization fails instead of being recreated, so set its organizationId explicitly.
-- WorkloadTrustPolicy is Observe-only and its example is excluded from e2e via upjet.upbound.io/manual-intervention: upstream supports the resource import-only because PostHog lets only an organization admin or owner change a policy in the app, and the harness PostHog image (2026-10-23) predates the workload trust policies API.
+- WorkloadTrustPolicy is Observe-only and its example is excluded from e2e via upjet.upbound.io/manual-intervention: upstream supports the resource import-only because PostHog lets only an organization admin or owner change a policy in the app, and the harness PostHog image (2026-10-23) predates the workload trust policies API. A Delete is refused by upstream, so remove the Delete policy, or the finalizer, to let the managed resource go. Reading one needs a personal API key with scope workload_trust_policy:read owned by an organization admin or owner. A missing policy surfaces as upstream's error that workload trust policies can't be created with Terraform, which means the external name does not resolve.
 
 ## project
 
@@ -97,6 +97,11 @@
 
 - ExternalDataSource syncs public.users and public.orders from the harness source-db (TLS Postgres, user reader) with prefix e2e_; its job inputs come from a Secret. schemas is listed alphabetically, the order PostHog returns it in; in any other order the provider sees a diff on schemas, which requires replacement, and the MR never becomes Synced. jobInputsJson is its only updatable field and is sensitive, so status.atProvider never shows it and uptest's update step cannot assert it: the post-assert hook instead switches jobInputsJsonSecretRef to the Secret key jobInputsUpdated, whose host is the shorter source-db.posthog.svc, and waits until PostHog reports that host; the pre-delete hook asserts it again after import.
 - Table is excluded from e2e via upjet.upbound.io/manual-intervention: PostHog rejects URL patterns that are not https or that resolve to private addresses, so no object store inside kind qualifies, and the harness could provide one only by hijacking a public IP or running PostHog in DEBUG mode. The example uses placeholder S3 values.
+
+## workflows
+
+- Workflow reuses upstream's four-step checkout-nudge example; the webhook step's secret input comes from a Secret through sensitiveInputsWoSecretRef, and the update step bumps sensitiveInputsWoVersion. That is the contract: upstream sends sensitive_inputs_wo only on create and when the version changes, so change the version whenever the Secret changes, including when an input is added. Removing an input does not clear it in PostHog, and PostHog never returns secrets, so a secret changed in PostHog is not detected.
+- Terraform's write-only semantics do not reach the CRD: upjet generates sensitive_inputs_wo as an ordinary sensitive field with a secret reference, so the value is stored in the Secret the reference names, not in state; see docs/upstream/upjet-write-only-issue.md.
 
 ## Optional fields not covered
 

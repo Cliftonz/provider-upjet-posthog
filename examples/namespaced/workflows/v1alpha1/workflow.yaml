@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: example-workflow-inputs
+  namespace: default
+type: Opaque
+stringData:
+  sensitiveInputs: '{"nudge":{"signing_secret":{"value":"e2e-signing-secret"}}}'
+---
+apiVersion: workflows.posthog.m.clifton.quest/v1alpha1
+kind: Workflow
+metadata:
+  name: example-workflow
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: workflows/v1alpha1/workflow
+    uptest.upbound.io/post-assert-hook: 'testhooks/workflow-api.sh'
+    uptest.upbound.io/pre-delete-hook: 'testhooks/workflow-api.sh updated || exit 1'
+    uptest.upbound.io/post-delete-hook: 'testhooks/workflow-api.sh deleted || exit 1'
+    uptest.upbound.io/update-parameter: '{"sensitiveInputsWoVersion":2}'
+spec:
+  forProvider:
+    name: Example checkout nudge
+    status: draft
+    actionsJson: |
+      [{"id":"trigger_node","name":"Signed up","type":"trigger","config":{"type":"event","filters":{"events":[{"id":"user_signed_up","name":"user_signed_up","type":"events"}],"filter_test_accounts":true}}},{"id":"wait_checkout","name":"Wait for checkout","type":"wait_until_condition","config":{"condition":{"filters":null},"events":[{"filters":{"events":[{"id":"checkout_session_completed","name":"checkout_session_completed","type":"events"}]}}],"max_wait_duration":"3d"}},{"id":"nudge","name":"Nudge","type":"function","config":{"template_id":"template-webhook","inputs":{"url":{"value":"https://example.com/nudge"}}}},{"id":"exit_node","name":"Exit","type":"exit","config":{}}]
+    edgesJson: |
+      [{"from":"trigger_node","to":"wait_checkout","type":"continue"},{"from":"wait_checkout","to":"exit_node","type":"branch","index":0},{"from":"wait_checkout","to":"nudge","type":"continue"},{"from":"nudge","to":"exit_node","type":"continue"}]
+    sensitiveInputsWoSecretRef:
+      name: example-workflow-inputs
+      key: sensitiveInputs
+    sensitiveInputsWoVersion: 1
+  providerConfigRef:
+    kind: ProviderConfig
+    name: default

@@ -43,6 +43,7 @@ import (
 	survey "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/survey/survey"
 	externaldatasource "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/warehouse/externaldatasource"
 	table "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/warehouse/table"
+	workflow "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/workflows/workflow"
 )
 
 // Setup creates all controllers with the supplied logger and adds them to
@@ -83,6 +84,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		survey.Setup,
 		externaldatasource.Setup,
 		table.Setup,
+		workflow.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -129,6 +131,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		survey.SetupGated,
 		externaldatasource.SetupGated,
 		table.SetupGated,
+		workflow.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -174,6 +177,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		survey.SetupWebhookWithManager,
 		externaldatasource.SetupWebhookWithManager,
 		table.SetupWebhookWithManager,
+		workflow.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {
 			return err
