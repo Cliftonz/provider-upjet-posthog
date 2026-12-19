@@ -34,6 +34,7 @@ import (
 	alertdestination "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/logs/alertdestination"
 	member "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/organization/member"
 	proxyrecord "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/organization/proxyrecord"
+	workloadtrustpolicy "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/organization/workloadtrustpolicy"
 	defaultaccess "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/project/defaultaccess"
 	memberproject "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/project/member"
 	project "github.com/Cliftonz/provider-upjet-posthog/internal/controller/namespaced/project/project"
@@ -73,6 +74,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		alertdestination.Setup,
 		member.Setup,
 		proxyrecord.Setup,
+		workloadtrustpolicy.Setup,
 		defaultaccess.Setup,
 		memberproject.Setup,
 		project.Setup,
@@ -118,6 +120,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		alertdestination.SetupGated,
 		member.SetupGated,
 		proxyrecord.SetupGated,
+		workloadtrustpolicy.SetupGated,
 		defaultaccess.SetupGated,
 		memberproject.SetupGated,
 		project.SetupGated,
@@ -162,6 +165,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		alertdestination.SetupWebhookWithManager,
 		member.SetupWebhookWithManager,
 		proxyrecord.SetupWebhookWithManager,
+		workloadtrustpolicy.SetupWebhookWithManager,
 		defaultaccess.SetupWebhookWithManager,
 		memberproject.SetupWebhookWithManager,
 		project.SetupWebhookWithManager,

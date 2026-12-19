@@ -1754,3 +1754,49 @@ resources:
 
               # PostHog never returns the access key or secret, so the first apply after an
               # import sends the configured values as an in-place update.
+    posthog_workload_trust_policy:
+        subCategory: ""
+        description: Track a PostHog Trusted Workload policy, which lets a workload such as a CI job exchange its OIDC token for a PostHog token. This resource is import-only. PostHog only lets an organization admin or owner create, change or delete a policy, in the PostHog app. Import an existing policy, and terraform plan shows when it no longer matches your configuration. Applying a create, change or delete fails and leaves the policy as it is. Reading a policy needs a personal API key with the workload_trust_policy:read scope, owned by an organization admin or owner.
+        name: posthog_workload_trust_policy
+        title: posthog_workload_trust_policy Resource - posthog
+        examples:
+            - name: deploy
+              manifest: |-
+                {
+                  "conditions": {
+                    "environment": "production"
+                  },
+                  "issuer": "https://token.actions.githubusercontent.com",
+                  "name": "Upload source maps",
+                  "scopes": [
+                    "error_tracking:write"
+                  ],
+                  "service_account_id": "01900000-0000-7000-8000-000000000001",
+                  "subject": "123456789",
+                  "subject_name": "example-org/example-app"
+                }
+        argumentDocs:
+            conditions: (Map of String) Claims a token must carry, as claim name to exact value, such as a branch or an environment. Leaving this out means the policy has no conditions.
+            created_at: (String) Timestamp when the policy was created.
+            enabled: (Boolean) Whether the policy can mint tokens. Defaults to true.
+            id: (String) UUID of the policy.
+            issuer: (String) OIDC issuer of the workload, such as https://token.actions.githubusercontent.com for GitHub Actions.
+            name: (String) Name that says what the policy is for.
+            project_id: (String) Project ID (environment) for this resource. Overrides the provider-level project_id.
+            scopes: (Set of String) Scopes that every token minted under this policy carries.
+            service_account_id: '(String) UUID of the service account that tokens from this policy act as. PostHog gives every new policy one: leave this out only for an older policy that has none.'
+            subject: (String) The workload's immutable ID, such as a GitHub repository ID.
+            subject_name: (String) The workload's name, such as owner/repo.
+            updated_at: (String) Timestamp when the policy was last changed.
+            workload_provider: (String) Workload provider that PostHog recorded for the issuer, such as github_actions.
+        importStatements:
+            - |-
+              # The API lists the policies of a project with their IDs:
+              #   curl -H "Authorization: Bearer $POSTHOG_API_KEY" \
+              #     https://us.posthog.com/api/projects/12345/workload_trust_policies/
+
+              # Import using: project_id/policy_id
+              terraform import posthog_workload_trust_policy.example 12345/01900000-0000-7000-8000-000000000000
+
+              # If project_id is configured at the provider level, you can omit it:
+              terraform import posthog_workload_trust_policy.example 01900000-0000-7000-8000-000000000000

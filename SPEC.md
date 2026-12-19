@@ -60,6 +60,7 @@ One API group per PostHog product domain, named `<group>.posthog.m.clifton.quest
 | `posthog_project_member` | `project` | `Member` |
 | `posthog_organization_member` | `organization` | `Member` |
 | `posthog_proxy_record` | `organization` | `ProxyRecord` |
+| `posthog_workload_trust_policy` | `organization` | `WorkloadTrustPolicy` |
 | `posthog_role` | `access` | `Role` |
 | `posthog_role_membership` | `access` | `RoleMembership` |
 | `posthog_access_control` | `access` | `AccessControl` |
@@ -132,7 +133,7 @@ Every resource has an explicit external name entry. The external name is the ups
 
 | Resources | State `id` | External name |
 |---|---|---|
-| action, alert, cohort, dashboard, early_access_feature, error_tracking_assignment_rule, error_tracking_grouping_rule, error_tracking_issue_tag_rule, error_tracking_severity_rule, error_tracking_suppression_rule, experiment, external_data_source, feature_flag, hog_function, insight, insight_variable, logs_alert, project, proxy_record, role, subscription, survey, warehouse_table | API ID | assigned by PostHog |
+| action, alert, cohort, dashboard, early_access_feature, error_tracking_assignment_rule, error_tracking_grouping_rule, error_tracking_issue_tag_rule, error_tracking_severity_rule, error_tracking_suppression_rule, experiment, external_data_source, feature_flag, hog_function, insight, insight_variable, logs_alert, project, proxy_record, role, subscription, survey, warehouse_table, workload_trust_policy | API ID | assigned by PostHog |
 | endpoint | the endpoint name | the name, assigned by the user; changing it replaces the endpoint |
 | role_membership, organization_member | membership ID (organization_member resolves by `user_uuid`) | assigned by PostHog |
 | logs_alert_destination | the destination's own id (destinations[].id in the logs alerts API) | derived by upstream since v1.0.32 from the destination's own id, falling back to the sorted, comma-joined hog function IDs while PostHog has not assigned one |
@@ -199,7 +200,7 @@ Our version equals the upstream version it embeds; the same string is the git ta
 | Generation | diff check | Generated code, CRDs, examples |
 | Unit | `go test` | `internal/clients` credential mapping, including the malformed JSON and missing `api_key` conditions; external name functions |
 | Manifest validation | kind, server-side dry-run | Every example in `examples/namespaced` |
-| End to end | uptest on kind | Every kind except `Table` and `IssueTagRule`, against self-hosted PostHog |
+| End to end | uptest on kind | Every kind except `Table`, `IssueTagRule` and `WorkloadTrustPolicy`, against self-hosted PostHog |
 
 Every check, its command, where it runs automatically, and its duration are listed in [docs/testing.md](docs/testing.md).
 

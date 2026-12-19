@@ -77,6 +77,7 @@
 - organization/member.yaml updates level to admin; the org Member inside project/member.yaml carries the project example-id and is not updated, so the two never disagree on the shared membership.
 - ProxyRecord has no in-place updatable field, so uptest skips its update step.
 - State holding the current-organization alias in organizationId from a release before v1.0.31 is updated in place on the first reconcile; a resource outside the ProviderConfig organization fails instead of being recreated, so set its organizationId explicitly.
+- WorkloadTrustPolicy is Observe-only and its example is excluded from e2e via upjet.upbound.io/manual-intervention: upstream supports the resource import-only because PostHog lets only an organization admin or owner change a policy in the app, and the harness PostHog image (2026-10-23) predates the workload trust policies API.
 
 ## project
 

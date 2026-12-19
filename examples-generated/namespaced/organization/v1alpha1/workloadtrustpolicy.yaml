@@ -1,0 +1,20 @@
+apiVersion: organization.posthog.m.clifton.quest/v1alpha1
+kind: WorkloadTrustPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: organization/v1alpha1/workloadtrustpolicy
+  labels:
+    testing.upbound.io/example-name: deploy
+  name: deploy
+  namespace: crossplane-system
+spec:
+  forProvider:
+    conditions:
+      environment: production
+    issuer: https://token.actions.githubusercontent.com
+    name: Upload source maps
+    scopes:
+    - error_tracking:write
+    serviceAccountId: 01900000-0000-7000-8000-000000000001
+    subject: "123456789"
+    subjectName: example-org/example-app
