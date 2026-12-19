@@ -22,7 +22,7 @@ esac"
   printf '  package: ghcr.io/cliftonz/provider-upjet-posthog:v1.0.1\n' > examples/install.yaml
 }
 
-@test "sets the go.mod and Makefile pins and keeps our go directive when upstream's is not higher" {
+@test "sets the go.mod and Makefile pins and keeps our go directive when upstream's is not higher and runs go mod tidy" {
   printf 'module github.com/posthog/terraform-provider\n\ngo 1.26.5\n' > upstream.mod
   run "$ROOT/hack/bump.sh" 1.0.2
   [ "$status" -eq 0 ]
@@ -38,6 +38,16 @@ esac"
   run "$ROOT/hack/bump.sh" 1.0.2
   [ "$status" -eq 0 ]
   [ "$(cat README.md)" = "$(printf '  package: xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.2\nIMG=xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.2')" ]
+  [ "$(cat examples/install.yaml)" = '  package: ghcr.io/cliftonz/provider-upjet-posthog:v1.0.2' ]
+}
+
+@test "replaces an image pin together with its prerelease suffix" {
+  printf 'module github.com/posthog/terraform-provider\n\ngo 1.26.5\n' > upstream.mod
+  printf '  package: xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.1-rc1\n' > README.md
+  printf '  package: ghcr.io/cliftonz/provider-upjet-posthog:v1.0.1-beta.2\n' > examples/install.yaml
+  run "$ROOT/hack/bump.sh" 1.0.2
+  [ "$status" -eq 0 ]
+  [ "$(cat README.md)" = '  package: xpkg.upbound.io/cliftonz/provider-upjet-posthog:v1.0.2' ]
   [ "$(cat examples/install.yaml)" = '  package: ghcr.io/cliftonz/provider-upjet-posthog:v1.0.2' ]
 }
 

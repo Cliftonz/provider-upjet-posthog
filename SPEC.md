@@ -128,12 +128,12 @@ spec:
 
 ## 6. External name configuration
 
-Every resource has an explicit external name entry. The external name is the upstream Terraform state `id`, unchanged. Upstream's composite strings (`project_id/x` and similar) are `terraform import` inputs only; no-fork mode reads by state `id` plus parameters and never imports. Formats verified against upstream v1.0.25:
+Every resource has an explicit external name entry. The external name is the upstream Terraform state `id`, unchanged. Upstream's composite strings (`project_id/x` and similar) are `terraform import` inputs only; no-fork mode reads by state `id` plus parameters and never imports. Formats verified against upstream at the version that introduced each resource:
 
 | Resources | State `id` | External name |
 |---|---|---|
 | action, alert, cohort, dashboard, early_access_feature, error_tracking_assignment_rule, error_tracking_grouping_rule, error_tracking_issue_tag_rule, error_tracking_severity_rule, error_tracking_suppression_rule, experiment, external_data_source, feature_flag, hog_function, insight, insight_variable, logs_alert, project, proxy_record, role, subscription, survey, warehouse_table | API ID | assigned by PostHog |
-| endpoint | the endpoint name | the name, assigned by the user (RequiresReplace) |
+| endpoint | the endpoint name | the name, assigned by the user; changing it replaces the endpoint |
 | role_membership, organization_member | membership ID (organization_member resolves by `user_uuid`) | assigned by PostHog |
 | logs_alert_destination | the destination's own id (destinations[].id in the logs alerts API) | derived by upstream since v1.0.32 from the destination's own id, falling back to the sorted, comma-joined hog function IDs while PostHog has not assigned one |
 | dashboard_layout (singleton per dashboard) | dashboard ID | templated from `dashboard_id` |
