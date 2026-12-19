@@ -1,0 +1,635 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: workflows.workflows.posthog.m.clifton.quest
+spec:
+  group: workflows.posthog.m.clifton.quest
+  names:
+    categories:
+    - crossplane
+    - managed
+    - posthog
+    kind: Workflow
+    listKind: WorkflowList
+    plural: workflows
+    singular: workflow
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: 'Workflow is the Schema for the Workflows API. Manage a PostHog
+          workflow: a trigger and the steps that run after it. Changes apply straight
+          to the workflow, not to a draft, so a change to an active workflow takes
+          effect immediately. PostHog validates the whole workflow on every write,
+          including a draft one. The API key needs the hog_flow:read and hog_flow:write
+          scopes.'
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: WorkflowSpec defines the desired state of Workflow
+            properties:
+              forProvider:
+                properties:
+                  actionsJson:
+                    description: |-
+                      (String) JSON array of steps, each with id, name, type and config, including exactly one trigger step. Put secrets in sensitive_inputs_wo: anything written here is stored in state.
+                      JSON array of steps, each with `id`, `name`, `type` and `config`, including exactly one `trigger` step. Put secrets in `sensitive_inputs_wo`: anything written here is stored in state.
+                    type: string
+                  conversionJson:
+                    description: |-
+                      (String) JSON object describing the conversion goal: filters, events and window.
+                      JSON object describing the conversion goal: `filters`, `events` and `window`.
+                    type: string
+                  description:
+                    description: |-
+                      (String) Description of the workflow.
+                      Description of the workflow.
+                    type: string
+                  edgesJson:
+                    description: |-
+                      (String) JSON array connecting the steps: {from, to, type, index}, where type is continue or branch. A branch edge needs the index of the branch it follows.
+                      JSON array connecting the steps: `{from, to, type, index}`, where `type` is `continue` or `branch`. A `branch` edge needs the `index` of the branch it follows.
+                    type: string
+                  emailSendingRateLimitJson:
+                    description: |-
+                      (String) JSON object limiting email sends: count, and period set to minute or hour.
+                      JSON object limiting email sends: `count`, and `period` set to `minute` or `hour`.
+                    type: string
+                  exitCondition:
+                    description: |-
+                      warehouse-table, data-warehouse-view, internal-event) only allow exit_only_at_end.
+                      When a run leaves the workflow: `exit_on_conversion`, `exit_on_trigger_not_matched`, `exit_on_trigger_not_matched_or_conversion`, `exit_only_at_end`. PostHog picks `exit_on_conversion` when unset. The two `exit_on_trigger_not_matched` conditions need an `event` or `cohort` trigger, and triggers that start a run with no person attached (`data-warehouse-table`, `data-warehouse-view`, `internal-event`) only allow `exit_only_at_end`.
+                    type: string
+                  name:
+                    description: |-
+                      (String) Name of the workflow.
+                      Name of the workflow.
+                    type: string
+                  projectId:
+                    description: |-
+                      level project_id.
+                      Project ID (environment) for this resource. Overrides the provider-level project_id.
+                    type: string
+                  projectIdRef:
+                    description: Reference to a Project in project to populate projectId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      namespace:
+                        description: Namespace of the referenced object
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  projectIdSelector:
+                    description: Selector for a Project in project to populate projectId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      namespace:
+                        description: Namespace for the selector
+                        type: string
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  sensitiveInputsWoSecretRef:
+                    description: |-
+                      only) Secret step inputs, as JSON shaped {"step_id": {"input_name": {"value": ...}}}.11 or later. It is sent when the workflow is created and when sensitive_inputs_wo_version changes, so change the version whenever you change this, including when you add an input.
+                      Secret step inputs, as JSON shaped `{"step_id": {"input_name": {"value": ...}}}`.11 or later. It is sent when the workflow is created and when `sensitive_inputs_wo_version` changes, so change the version whenever you change this, including when you add an input.
+                    properties:
+                      key:
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  sensitiveInputsWoVersion:
+                    description: |-
+                      (Number) Any number.
+                      Any number.
+                    type: number
+                  status:
+                    description: |-
+                      (String) draft (does not run), active (runs) or archived. Defaults to draft.
+                      `draft` (does not run), `active` (runs) or `archived`. Defaults to `draft`.
+                    type: string
+                  tags:
+                    description: |-
+                      (Set of String) Tags, in lowercase.
+                      Tags, in lowercase.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  triggerMaskingJson:
+                    description: |-
+                      (String) JSON object limiting how often the trigger fires: hash, ttl and threshold.
+                      JSON object limiting how often the trigger fires: `hash`, `ttl` and `threshold`.
+                    type: string
+                  variablesJson:
+                    description: |-
+                      (String) JSON array of workflow variables, each {key, label, type, default}. PostHog stores every value as a string, so write a number variable's default as default = "5".
+                      JSON array of workflow variables, each `{key, label, type, default}`. PostHog stores every value as a string, so write a number variable's default as `default = "5"`.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  actionsJson:
+                    description: |-
+                      (String) JSON array of steps, each with id, name, type and config, including exactly one trigger step. Put secrets in sensitive_inputs_wo: anything written here is stored in state.
+                      JSON array of steps, each with `id`, `name`, `type` and `config`, including exactly one `trigger` step. Put secrets in `sensitive_inputs_wo`: anything written here is stored in state.
+                    type: string
+                  conversionJson:
+                    description: |-
+                      (String) JSON object describing the conversion goal: filters, events and window.
+                      JSON object describing the conversion goal: `filters`, `events` and `window`.
+                    type: string
+                  description:
+                    description: |-
+                      (String) Description of the workflow.
+                      Description of the workflow.
+                    type: string
+                  edgesJson:
+                    description: |-
+                      (String) JSON array connecting the steps: {from, to, type, index}, where type is continue or branch. A branch edge needs the index of the branch it follows.
+                      JSON array connecting the steps: `{from, to, type, index}`, where `type` is `continue` or `branch`. A `branch` edge needs the `index` of the branch it follows.
+                    type: string
+                  emailSendingRateLimitJson:
+                    description: |-
+                      (String) JSON object limiting email sends: count, and period set to minute or hour.
+                      JSON object limiting email sends: `count`, and `period` set to `minute` or `hour`.
+                    type: string
+                  exitCondition:
+                    description: |-
+                      warehouse-table, data-warehouse-view, internal-event) only allow exit_only_at_end.
+                      When a run leaves the workflow: `exit_on_conversion`, `exit_on_trigger_not_matched`, `exit_on_trigger_not_matched_or_conversion`, `exit_only_at_end`. PostHog picks `exit_on_conversion` when unset. The two `exit_on_trigger_not_matched` conditions need an `event` or `cohort` trigger, and triggers that start a run with no person attached (`data-warehouse-table`, `data-warehouse-view`, `internal-event`) only allow `exit_only_at_end`.
+                    type: string
+                  name:
+                    description: |-
+                      (String) Name of the workflow.
+                      Name of the workflow.
+                    type: string
+                  projectId:
+                    description: |-
+                      level project_id.
+                      Project ID (environment) for this resource. Overrides the provider-level project_id.
+                    type: string
+                  projectIdRef:
+                    description: Reference to a Project in project to populate projectId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      namespace:
+                        description: Namespace of the referenced object
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  projectIdSelector:
+                    description: Selector for a Project in project to populate projectId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      namespace:
+                        description: Namespace for the selector
+                        type: string
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  sensitiveInputsWoSecretRef:
+                    description: |-
+                      only) Secret step inputs, as JSON shaped {"step_id": {"input_name": {"value": ...}}}.11 or later. It is sent when the workflow is created and when sensitive_inputs_wo_version changes, so change the version whenever you change this, including when you add an input.
+                      Secret step inputs, as JSON shaped `{"step_id": {"input_name": {"value": ...}}}`.11 or later. It is sent when the workflow is created and when `sensitive_inputs_wo_version` changes, so change the version whenever you change this, including when you add an input.
+                    properties:
+                      key:
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  sensitiveInputsWoVersion:
+                    description: |-
+                      (Number) Any number.
+                      Any number.
+                    type: number
+                  status:
+                    description: |-
+                      (String) draft (does not run), active (runs) or archived. Defaults to draft.
+                      `draft` (does not run), `active` (runs) or `archived`. Defaults to `draft`.
+                    type: string
+                  tags:
+                    description: |-
+                      (Set of String) Tags, in lowercase.
+                      Tags, in lowercase.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  triggerMaskingJson:
+                    description: |-
+                      (String) JSON object limiting how often the trigger fires: hash, ttl and threshold.
+                      JSON object limiting how often the trigger fires: `hash`, `ttl` and `threshold`.
+                    type: string
+                  variablesJson:
+                    description: |-
+                      (String) JSON array of workflow variables, each {key, label, type, default}. PostHog stores every value as a string, so write a number variable's default as default = "5".
+                      JSON array of workflow variables, each `{key, label, type, default}`. PostHog stores every value as a string, so write a number variable's default as `default = "5"`.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  kind: ClusterProviderConfig
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  kind:
+                    description: Kind of the referenced object.
+                    type: string
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                required:
+                - kind
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                required:
+                - name
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.actionsJson is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.actionsJson)
+                || (has(self.initProvider) && has(self.initProvider.actionsJson))'
+            - message: spec.forProvider.edgesJson is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.edgesJson)
+                || (has(self.initProvider) && has(self.initProvider.edgesJson))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+          status:
+            description: WorkflowStatus defines the observed state of Workflow.
+            properties:
+              atProvider:
+                properties:
+                  actionsJson:
+                    description: |-
+                      (String) JSON array of steps, each with id, name, type and config, including exactly one trigger step. Put secrets in sensitive_inputs_wo: anything written here is stored in state.
+                      JSON array of steps, each with `id`, `name`, `type` and `config`, including exactly one `trigger` step. Put secrets in `sensitive_inputs_wo`: anything written here is stored in state.
+                    type: string
+                  conversionJson:
+                    description: |-
+                      (String) JSON object describing the conversion goal: filters, events and window.
+                      JSON object describing the conversion goal: `filters`, `events` and `window`.
+                    type: string
+                  createdAt:
+                    description: |-
+                      (String) Timestamp when the workflow was created.
+                      Timestamp when the workflow was created.
+                    type: string
+                  description:
+                    description: |-
+                      (String) Description of the workflow.
+                      Description of the workflow.
+                    type: string
+                  edgesJson:
+                    description: |-
+                      (String) JSON array connecting the steps: {from, to, type, index}, where type is continue or branch. A branch edge needs the index of the branch it follows.
+                      JSON array connecting the steps: `{from, to, type, index}`, where `type` is `continue` or `branch`. A `branch` edge needs the `index` of the branch it follows.
+                    type: string
+                  emailSendingRateLimitJson:
+                    description: |-
+                      (String) JSON object limiting email sends: count, and period set to minute or hour.
+                      JSON object limiting email sends: `count`, and `period` set to `minute` or `hour`.
+                    type: string
+                  exitCondition:
+                    description: |-
+                      warehouse-table, data-warehouse-view, internal-event) only allow exit_only_at_end.
+                      When a run leaves the workflow: `exit_on_conversion`, `exit_on_trigger_not_matched`, `exit_on_trigger_not_matched_or_conversion`, `exit_only_at_end`. PostHog picks `exit_on_conversion` when unset. The two `exit_on_trigger_not_matched` conditions need an `event` or `cohort` trigger, and triggers that start a run with no person attached (`data-warehouse-table`, `data-warehouse-view`, `internal-event`) only allow `exit_only_at_end`.
+                    type: string
+                  id:
+                    description: (String) UUID of the workflow.
+                    type: string
+                  name:
+                    description: |-
+                      (String) Name of the workflow.
+                      Name of the workflow.
+                    type: string
+                  projectId:
+                    description: |-
+                      level project_id.
+                      Project ID (environment) for this resource. Overrides the provider-level project_id.
+                    type: string
+                  sensitiveInputsWoVersion:
+                    description: |-
+                      (Number) Any number.
+                      Any number.
+                    type: number
+                  status:
+                    description: |-
+                      (String) draft (does not run), active (runs) or archived. Defaults to draft.
+                      `draft` (does not run), `active` (runs) or `archived`. Defaults to `draft`.
+                    type: string
+                  tags:
+                    description: |-
+                      (Set of String) Tags, in lowercase.
+                      Tags, in lowercase.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  triggerMaskingJson:
+                    description: |-
+                      (String) JSON object limiting how often the trigger fires: hash, ttl and threshold.
+                      JSON object limiting how often the trigger fires: `hash`, `ttl` and `threshold`.
+                    type: string
+                  updatedAt:
+                    description: |-
+                      (String) Timestamp when the workflow was last changed.
+                      Timestamp when the workflow was last changed.
+                    type: string
+                  variablesJson:
+                    description: |-
+                      (String) JSON array of workflow variables, each {key, label, type, default}. PostHog stores every value as a string, so write a number variable's default as default = "5".
+                      JSON array of workflow variables, each `{key, label, type, default}`. PostHog stores every value as a string, so write a number variable's default as `default = "5"`.
+                    type: string
+                  version:
+                    description: |-
+                      (Number) Revision number, which PostHog raises when the workflow's content changes.
+                      Revision number, which PostHog raises when the workflow's content changes.
+                    type: number
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
