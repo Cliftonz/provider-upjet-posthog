@@ -37,6 +37,7 @@
 - HogFunction is a webhook destination (template-webhook, inputs url, method, body and headers, $pageview filter); the harness bootstrap syncs the Node.js CDP templates, so the Node.js service need not run. The Teams example it replaced set the same fields, so it is not kept.
 - No HogFunction id reference field exists in the generated CRDs, so no HogFunction refs are used.
 - Secret-backed fields (jobInputsJson, accessKey, accessSecret, webhookUrl) use a Secret document placed in the same file as the consumer, in namespace default.
+- HogFunction: after upgrading to v1.1.11, a function adopted or observed under an earlier version may show one more update that drops bytecode_contract and bytecode_error from its *_json fields; applying it leaves the function unchanged.
 
 ## dashboard
 
