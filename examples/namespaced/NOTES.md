@@ -29,6 +29,7 @@
 - Observe example: forProvider is empty; ${data.OBSERVED_INSIGHT_ID} is the numeric ID of an insight hack/e2e.sh creates through the API; it asserts Ready and Synced only.
 - Cohort uses the ClusterProviderConfig `default`, whose Secret lives in crossplane-system, so e2e covers a secretRef in a namespace other than the managed resource's.
 - Alert and Subscription set no projectId; project comes from ProviderConfig.
+- Endpoint: the update step changes description, since queryJson is a JSON string uptest's update assertion cannot grep; changing name replaces the endpoint in PostHog, so change it by deleting and recreating the Endpoint.
 
 ## cdp
 
